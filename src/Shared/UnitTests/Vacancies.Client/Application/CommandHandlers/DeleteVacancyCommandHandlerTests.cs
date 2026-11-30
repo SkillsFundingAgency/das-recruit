@@ -3,8 +3,6 @@ using Esfa.Recruit.Vacancies.Client.Application.CommandHandlers;
 using Esfa.Recruit.Vacancies.Client.Application.Commands;
 using Esfa.Recruit.Vacancies.Client.Application.Providers;
 using Esfa.Recruit.Vacancies.Client.Domain.Entities;
-using Esfa.Recruit.Vacancies.Client.Domain.Events;
-using Esfa.Recruit.Vacancies.Client.Domain.Messaging;
 using Esfa.Recruit.Vacancies.Client.Domain.Repositories;
 using Microsoft.Extensions.Logging;
 using NUnit.Framework;
@@ -15,7 +13,6 @@ public class DeleteVacancyCommandHandlerTests
 {
     private readonly Mock<ILogger<DeleteVacancyCommandHandler>> _mockLogger = new();
     private readonly Mock<IVacancyRepository> _mockVacancyRepository = new();
-    private readonly Mock<IMessaging> _mockMessaging = new();
     private readonly Mock<ITimeProvider> _mockTimeProvider = new();
 
     [Test]
@@ -56,5 +53,5 @@ public class DeleteVacancyCommandHandlerTests
 
     private DeleteVacancyCommandHandler GetSut() =>
         new(
-            _mockLogger.Object, _mockVacancyRepository.Object, _mockMessaging.Object, _mockTimeProvider.Object);
+            _mockLogger.Object, _mockVacancyRepository.Object, _mockTimeProvider.Object);
 }

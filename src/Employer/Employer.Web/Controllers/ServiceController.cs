@@ -11,7 +11,6 @@ using SFA.DAS.GovUK.Auth.Services;
 
 namespace Esfa.Recruit.Employer.Web.Controllers;
 
-[AllowAnonymous]
 [Route(RoutePaths.Services, Name = "Service", Order = 0)]
 public class ServiceController(IConfiguration config, IStubAuthenticationService stubAuthenticationService)
     : Controller
