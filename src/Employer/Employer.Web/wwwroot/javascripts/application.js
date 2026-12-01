@@ -258,6 +258,55 @@ function initializeHtmlEditors() {
       textarea.dispatchEvent(new Event("keyup", { bubbles: true }));
     },
   });
+    // Wire up error summary links for all focusable targets
+    document.querySelectorAll('a[data-focuses]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+            var targetId = this.getAttribute('data-focuses');
+            var targetElement = document.getElementById(targetId);
+
+            if (!targetElement) return;
+
+            // Handle html-editor textareas replaced by TinyMCE
+            if (targetElement.classList.contains('html-editor')) {
+                e.preventDefault();
+                var editor = tinymce.get(targetId);
+
+                if (editor) {
+                    editor.focus();
+                    editor.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    // TinyMCE not ready yet — fall back to polling
+                    var attempts = 0;
+                    var interval = setInterval(function () {
+                        var ed = tinymce.get(targetId);
+                        if (ed) {
+                            clearInterval(interval);
+                            ed.focus();
+                            ed.getContainer().scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        } else if (++attempts > 10) {
+                            clearInterval(interval);
+                        }
+                    }, 100);
+                }
+                return;
+            }
+
+            // Handle fieldsets — focus the first radio/checkbox input
+            if (targetElement.tagName === 'FIELDSET') {
+                e.preventDefault();
+                var firstInput = targetElement.querySelector('input');
+                if (firstInput) firstInput.focus();
+                return;
+            }
+
+            // Handle govuk-form-group wrappers
+            if (targetElement.classList.contains('govuk-form-group')) {
+                e.preventDefault();
+                var firstInput = targetElement.querySelector('input, select, textarea');
+                if (firstInput) firstInput.focus();
+            }
+        });
+    });
 }
 
 function tableClassToggleForDoubleArrows() {

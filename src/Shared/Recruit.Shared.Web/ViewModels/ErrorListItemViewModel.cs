@@ -19,6 +19,8 @@ public class ErrorListItemViewModel(string elementId, string message)
         ["Skills"] = "skills-selection",
         ["SelectedEmployerIdentityOption"] = "legal-entity-name",
         ["ApplicationMethod"] = "application-method-faa",
+        ["IsSalaryAboveNationalMinimumWage"] = "competitive-salary-type-national-minimum-wage-or-above",
+        ["Weighting"] = "WeightingYes"
     };
 
     public string FocusElementId =>
