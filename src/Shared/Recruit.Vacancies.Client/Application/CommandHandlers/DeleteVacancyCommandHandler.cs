@@ -1,6 +1,4 @@
 ﻿using Esfa.Recruit.Vacancies.Client.Application.Commands;
-using Esfa.Recruit.Vacancies.Client.Domain.Events;
-using Esfa.Recruit.Vacancies.Client.Domain.Messaging;
 using Esfa.Recruit.Vacancies.Client.Domain.Repositories;
 using MediatR;
 using System.Threading;
@@ -13,7 +11,6 @@ namespace Esfa.Recruit.Vacancies.Client.Application.CommandHandlers;
 public class DeleteVacancyCommandHandler(
     ILogger<DeleteVacancyCommandHandler> logger,
     IVacancyRepository repository,
-    IMessaging messaging,
     ITimeProvider timeProvider)
     : IRequestHandler<DeleteVacancyCommand, Unit>
 {

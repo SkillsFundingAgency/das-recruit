@@ -86,7 +86,6 @@ public static class ServiceCollectionExtensions
 
         // Application Service
         services.AddTransient<ISlaService, SlaService>();
-        services.AddTransient<IVacancyService, VacancyService>();
         services.AddTransient<IVacancyComparerService, VacancyComparerService>();
         services.AddTransient<ICache, Cache>();
         services.AddTransient<IHtmlSanitizerService, HtmlSanitizerService>();
