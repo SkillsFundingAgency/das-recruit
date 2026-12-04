@@ -51,7 +51,7 @@ public class EnterLocationManuallyController(IUtility utility) : Controller
         
         var newAddress = model.ToDomain();
         var vacancy = await utility.GetAuthorisedVacancyForEditAsync(model, RouteNames.SelectAnAddress_Post);
-        await vacancyLocationService.SaveEmployerAddress(User.ToVacancyUser(), vacancy, model.Ukprn, newAddress);
+        await vacancyLocationService.SaveEmployerAddress(vacancy, model.Ukprn, newAddress);
         
         TempData[TempDataKeys.AddedLocation] = newAddress.ToAddressString();
         TempData.Remove(TempDataKeys.Postcode);

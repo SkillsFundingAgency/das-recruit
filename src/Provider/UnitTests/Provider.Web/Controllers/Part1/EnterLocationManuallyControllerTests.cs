@@ -145,6 +145,6 @@ public class EnterLocationManuallyControllerTests
         // assert
         result.Should().NotBeNull();
         result!.RouteName.Should().Be(RouteNames.AddMoreThanOneLocation_Get);
-        vacancyLocationService.Verify(x => x.SaveEmployerAddress(It.IsAny<VacancyUser>(), vacancy, ukprn, It.IsAny<Address>()), Times.Once);
+        vacancyLocationService.Verify(x => x.SaveEmployerAddress(vacancy, ukprn, It.IsAny<Address>()), Times.Once);
     }
 }

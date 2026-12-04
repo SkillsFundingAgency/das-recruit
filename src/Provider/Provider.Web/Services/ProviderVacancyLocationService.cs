@@ -16,25 +16,22 @@ namespace Esfa.Recruit.Provider.Web.Services;
 public interface IProviderVacancyLocationService : IVacancyLocationService
 {
     public Task<List<Address>> GetVacancyLocations(Vacancy vacancy, long ukprn);
-    public Task SaveEmployerAddress(VacancyUser user, Vacancy vacancy, long ukprn, Address address);
+    public Task SaveEmployerAddress(Vacancy vacancy, long ukprn, Address address);
 }
 
-public class ProviderVacancyLocationService(
+public class ProviderVacancyLocationService(ILogger<ProviderVacancyLocationService> logger,
     IRecruitVacancyClient recruitVacancyClient,
     IProviderVacancyClient providerVacancyClient,
     IReviewFieldIndicatorService reviewFieldIndicatorService,
-    ILocationsService locationsService) : VacancyLocationServiceBase(locationsService), IProviderVacancyLocationService
+    ILocationsService locationsService) : VacancyLocationServiceBase<ProviderVacancyLocationService>(logger, locationsService), IProviderVacancyLocationService
 {
-    private readonly IRecruitVacancyClient _recruitVacancyClient = recruitVacancyClient;
-    private readonly IProviderVacancyClient _providerVacancyClient = providerVacancyClient;
-    private readonly IReviewFieldIndicatorService _reviewFieldIndicatorService = reviewFieldIndicatorService;
     private readonly ILocationsService _locationsService = locationsService;
 
     public async Task<List<Address>> GetVacancyLocations(Vacancy vacancy, long ukprn)
     {
         ArgumentNullException.ThrowIfNull(vacancy);
-        var employerProfile = await _recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
-        var providerData = await _providerVacancyClient.GetProviderEditVacancyInfoAsync(ukprn, vacancy.EmployerAccountId);
+        var employerProfile = await recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
+        var providerData = await providerVacancyClient.GetProviderEditVacancyInfoAsync(ukprn, vacancy.EmployerAccountId);
         var employerInfo = providerData.Employers.Single(e => e.EmployerAccountId == vacancy.EmployerAccountId);
         var legalEntity = employerInfo.LegalEntities.FirstOrDefault(l => l.AccountLegalEntityPublicHashedId == employerProfile.AccountLegalEntityPublicHashedId);
         
@@ -58,8 +55,8 @@ public class ProviderVacancyLocationService(
         ArgumentNullException.ThrowIfNull(vacancy);
         ArgumentNullException.ThrowIfNull(user);
         
-        _reviewFieldIndicatorService.SetVacancyWithProviderReviewFieldIndicators(vacancy.EmployerLocations, FieldIdResolver.ToFieldId(v => v.EmployerLocations), vacancy, locations);
-        _reviewFieldIndicatorService.SetVacancyWithProviderReviewFieldIndicators(vacancy.EmployerLocationInformation, FieldIdResolver.ToFieldId(v => v.EmployerLocationInformation), vacancy, locationInformation);
+        reviewFieldIndicatorService.SetVacancyWithProviderReviewFieldIndicators(vacancy.EmployerLocations, FieldIdResolver.ToFieldId(v => v.EmployerLocations), vacancy, locations);
+        reviewFieldIndicatorService.SetVacancyWithProviderReviewFieldIndicators(vacancy.EmployerLocationInformation, FieldIdResolver.ToFieldId(v => v.EmployerLocationInformation), vacancy, locationInformation);
 
         if (locations is not null)
             locations = [.. await Task.WhenAll(locations.Select(EnrichAddressWithGeoData))];
@@ -71,13 +68,13 @@ public class ProviderVacancyLocationService(
         vacancy.EmployerLocations = locations;
         vacancy.EmployerLocationInformation = locationInformation;
         
-        var validationResult = _recruitVacancyClient.Validate(vacancy, VacancyRuleSet.EmployerAddress);
+        var validationResult = recruitVacancyClient.Validate(vacancy, VacancyRuleSet.EmployerAddress);
         if (validationResult.HasErrors)
         {
             return new UpdateVacancyLocationsResult(validationResult);
         }
 
-        await _recruitVacancyClient.UpdateDraftVacancyAsync(vacancy, user);
+        await recruitVacancyClient.UpdateDraftVacancyAsync(vacancy, user);
         return new UpdateVacancyLocationsResult(null);
     }
 
@@ -116,7 +113,7 @@ public class ProviderVacancyLocationService(
 
     private async Task PatchExistingEmployerAddresses(Vacancy vacancy, List<Address> addresses)
     {
-        var employerProfile = await _recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
+        var employerProfile = await recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
         var existingLocations = employerProfile.OtherLocations;
 
         foreach (var address in addresses)
@@ -134,10 +131,10 @@ public class ProviderVacancyLocationService(
             existingLocation.Country = address.Country;
         }
 
-        await _recruitVacancyClient.UpdateEmployerProfileAsync(employerProfile);
+        await recruitVacancyClient.UpdateEmployerProfileAsync(employerProfile);
     }
 
-    public async Task SaveEmployerAddress(VacancyUser user, Vacancy vacancy, long ukprn, Address address)
+    public async Task SaveEmployerAddress(Vacancy vacancy, long ukprn, Address address)
     {
         var existingLocations = await GetVacancyLocations(vacancy, ukprn);
         var newAddressString = address.ToSingleLineFullAddress();
@@ -149,8 +146,8 @@ public class ProviderVacancyLocationService(
 
         address = await base.EnrichAddressWithGeoData(address);
 
-        var employerProfile = await _recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
+        var employerProfile = await recruitVacancyClient.GetEmployerProfileAsync(vacancy.EmployerAccountId, vacancy.AccountLegalEntityPublicHashedId);
         employerProfile.OtherLocations.Add(address);
-        await _recruitVacancyClient.UpdateEmployerProfileAsync(employerProfile);
+        await recruitVacancyClient.UpdateEmployerProfileAsync(employerProfile);
     }    
 }

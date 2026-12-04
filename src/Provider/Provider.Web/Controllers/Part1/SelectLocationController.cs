@@ -51,7 +51,7 @@ public class SelectLocationController(IUtility utility) : Controller
         }
         
         var vacancy = await utility.GetAuthorisedVacancyForEditAsync(model, RouteNames.SelectAnAddress_Post);
-        await vacancyLocationService.SaveEmployerAddress(User.ToVacancyUser(), vacancy, model.Ukprn, addressToAdd);
+        await vacancyLocationService.SaveEmployerAddress(vacancy, model.Ukprn, addressToAdd);
         
         TempData[TempDataKeys.AddedLocation] = addressToAdd.ToAddressString();
         TempData.Remove(TempDataKeys.Postcode);
