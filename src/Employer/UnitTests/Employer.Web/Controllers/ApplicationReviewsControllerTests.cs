@@ -161,7 +161,7 @@ public class ApplicationReviewsControllerTests
         // Arrange
         var listOfApplicationReviews = new List<Guid> {_applicationReviewId};
         var request = _fixture
-            .Build<ApplicationReviewsToUnsuccessfulViewModel>()
+            .Build<ApplicationReviewsToUnsuccessfulRequest>()
             .With(x => x.VacancyId, _vacancyId)
             .With(x => x.EmployerAccountId, _employerAccountId)
             .With(x => x.ApplicationsToUnsuccessful, listOfApplicationReviews)
