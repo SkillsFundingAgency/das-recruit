@@ -17,9 +17,9 @@ internal static class VacancyFluentValidationExtensions
     {
         return (IRuleBuilderInitial<Vacancy, Vacancy>)ruleBuilder.Custom((vacancy, context) =>
         {
-            if (vacancy.StartDate.Value.Date <= vacancy.ClosingDate.Value.Date)
+            if (vacancy.StartDate.GetValueOrDefault().Date <= vacancy.ClosingDate.GetValueOrDefault().Date)
             {
-                var failure = new ValidationFailure(string.Empty, "The possible start date should be after the closing date")
+                var failure = new ValidationFailure(string.Empty, string.Empty)
                 {
                     ErrorCode = "24",
                     CustomState = VacancyRuleSet.StartDateEndDate
