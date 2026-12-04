@@ -33,7 +33,7 @@ public class SelectLocationController(IUtility utility) : Controller
     
     [HttpPost("select-location", Name = RouteNames.SelectAnAddress_Post)]
     public async Task<IActionResult> SelectLocation(
-        [FromServices] IVacancyLocationService vacancyLocationService,
+        [FromServices] IProviderVacancyLocationService vacancyLocationService,
         [FromServices] IGetAddressesClient getAddressesClient, 
         SelectLocationEditModel model)
     {
@@ -51,7 +51,7 @@ public class SelectLocationController(IUtility utility) : Controller
         }
         
         var vacancy = await utility.GetAuthorisedVacancyForEditAsync(model, RouteNames.SelectAnAddress_Post);
-        await vacancyLocationService.SaveEmployerAddress(User.ToVacancyUser(), vacancy, model.Ukprn, addressToAdd);
+        await vacancyLocationService.SaveEmployerAddress(vacancy, model.Ukprn, addressToAdd);
         
         TempData[TempDataKeys.AddedLocation] = addressToAdd.ToAddressString();
         TempData.Remove(TempDataKeys.Postcode);

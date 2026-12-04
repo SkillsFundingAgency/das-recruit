@@ -74,7 +74,7 @@ public class SelectLocationControllerTests
     [Test, MoqAutoData]
     public async Task When_Posting_SelectLocation_View_Without_Postcode_RedirectToRouteResult_Is_Returned(
         [Frozen] Vacancy vacancy,
-        IVacancyLocationService vacancyLocationService,
+        IProviderVacancyLocationService vacancyLocationService,
         IGetAddressesClient getAddressesClient,
         [Greedy] SelectLocationController sut)
     {
@@ -99,7 +99,7 @@ public class SelectLocationControllerTests
     [Test, MoqAutoData]
     public async Task When_Posting_SelectLocation_View_And_Address_Cannot_Be_Found_View_Is_Returned(
         [Frozen] Vacancy vacancy,
-        IVacancyLocationService vacancyLocationService,
+        IProviderVacancyLocationService vacancyLocationService,
         Mock<IGetAddressesClient> getAddressesClient,
         [Greedy] SelectLocationController sut)
     {
@@ -131,7 +131,7 @@ public class SelectLocationControllerTests
     public async Task When_Posting_SelectLocation_View_With_Valid_Selected_Address_Redirects_To_AddManyLocations_Route(
         [Frozen] GetAddressesListResponse getAddressesListResponse,
         [Frozen] Vacancy vacancy,
-        Mock<IVacancyLocationService> vacancyLocationService,
+        Mock<IProviderVacancyLocationService> vacancyLocationService,
         Mock<IGetAddressesClient> getAddressesClient,
         [Greedy] SelectLocationController sut)
     {
@@ -161,14 +161,14 @@ public class SelectLocationControllerTests
         result!.RouteName.Should().Be(RouteNames.AddMoreThanOneLocation_Get);
         sut.TempData.Keys.Should().NotContain(TempDataKeys.Postcode);
         (sut.TempData[TempDataKeys.AddedLocation] as string).Should().StartWith(model.SelectedLocation);
-        vacancyLocationService.Verify(x => x.SaveEmployerAddress(It.IsAny<VacancyUser>(), vacancy, ukprn, It.IsAny<Address>()), Times.Once);
+        vacancyLocationService.Verify(x => x.SaveEmployerAddress(vacancy, ukprn, It.IsAny<Address>()), Times.Once);
     }
     
     [Test, MoqAutoData]
     public async Task When_Posting_SelectLocation_View_With_Valid_Duplicate_Selected_Address_Redirects_To_AddManyLocations_Route(
         [Frozen] GetAddressesListResponse getAddressesListResponse,
         [Frozen] Vacancy vacancy,
-        Mock<IVacancyLocationService> vacancyLocationService,
+        Mock<IProviderVacancyLocationService> vacancyLocationService,
         Mock<IGetAddressesClient> getAddressesClient,
         [Greedy] SelectLocationController sut)
     {
@@ -203,7 +203,6 @@ public class SelectLocationControllerTests
         sut.TempData.Keys.Should().NotContain(TempDataKeys.Postcode);
         (sut.TempData[TempDataKeys.AddedLocation] as string).Should().StartWith(model.SelectedLocation);
         vacancyLocationService.Verify(x => x.SaveEmployerAddress(
-                It.Is<VacancyUser>(user => user.UserId == userId.ToString()),
                 vacancy,
                 ukprn,
                 It.Is<Address>(address => address.Postcode == firstAddress.Postcode)),
