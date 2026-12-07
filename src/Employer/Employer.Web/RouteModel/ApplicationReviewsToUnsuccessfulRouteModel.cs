@@ -12,19 +12,14 @@ public class ApplicationReviewsToUnsuccessfulRouteModel : VacancyRouteModel
     public SortOrder SortOrder { get; set; }
 }
 
-public class ApplicationReviewStatusModel
-{
-    public string CandidateFeedback { get; set; }
-    public Guid VacancyId { get; set; }
-}
-
 public class ApplicationReviewsToUpdateStatusModel
 {
     public List<Guid> ApplicationReviewIds { get; set; }
     public Guid VacancyId { get; set; }
 }
 
-public class ApplicationReviewsToUnsuccessfulRequest : VacancyRouteModel
+public class ApplicationReviewsToUnsuccessfulRequest : ApplicationReviewsToUnsuccessfulRouteModel
 {
     public List<Guid> ApplicationsToUnsuccessful { get; set; }
+
 }
