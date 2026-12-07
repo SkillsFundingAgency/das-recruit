@@ -56,8 +56,9 @@ public class TrainingValidationTests : VacancyValidationTestsBase
         var result = Validator.Validate(vacancy, VacancyRuleSet.TrainingExpiryDate);
 
         result.HasErrors.Should().BeTrue();
-        result.Errors.Should().HaveCount(2);
-        result.Errors[0].ErrorCode.Should().Be("27");
+        result.Errors.Should().HaveCount(1);
+        result.Errors[0].ErrorCode.Should().Be("260");
+        result.Errors[0].RuleId.Should().Be((long)VacancyRuleSet.TrainingProgramme);
     }
 
     [Test]
