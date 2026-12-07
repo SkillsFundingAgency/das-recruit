@@ -348,7 +348,7 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
             .WithErrorCode("20")
             .WithState(_ => VacancyRuleSet.StartDate)
             .GreaterThan(v => v.ClosingDate)
-            .WithMessage("Start date cannot be before the closing date. We advise using a date more than 14 days from now.")
+            .WithMessage("The start date must be after the application closing date")
             .WithErrorCode("22")
             .WithState(_ => VacancyRuleSet.StartDate)
             .RunCondition(VacancyRuleSet.StartDate);
@@ -358,7 +358,7 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
     {
         RuleFor(x => x.ProgrammeId)
             .NotEmpty()
-            .WithMessage($"Enter a valid training course")
+            .WithMessage("Enter a valid training course")
             .WithErrorCode("25")
             .WithState(_ => VacancyRuleSet.TrainingProgramme)
             .RunCondition(VacancyRuleSet.TrainingProgramme);

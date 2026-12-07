@@ -6,34 +6,26 @@
     ViewBag.Title = "Important dates";
     ViewBag.ZenDeskLabel = "recruit-important-dates";
 }
-
 @section BackLink
 {
     <a asp-show="@Model.PageInfo.IsWizard" asp-route="@RouteNames.EmployerTaskListGet" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" esfa-automation="link-back" class="govuk-back-link">Back</a>
     <a asp-show="@Model.PageInfo.IsNotWizard" asp-route="@RouteNames.EmployerCheckYourAnswersGet" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" esfa-automation="link-back" class="govuk-back-link">Back</a>
 }
-
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }'/>
-
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }"/>
         <partial name="@PartialNames.ReviewSummary" for="Review"/>
-
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
             <span class="govuk-caption-l">@Model.Title</span>
             Closing and start date
         </h1>
         <form asp-route="@RouteNames.Dates_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" novalidate>
-
             <div esfa-validation-marker-for="ClosingDate" class="govuk-form-group">
                 <fieldset class="govuk-fieldset">
-                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold">Application closing date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
+                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-margin-bottom-3">Application closing date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
                     <div class="govuk-hint">For example, @exampleClosingDate.AsInputHintDisplayDate()</div>
-
                     <span esfa-validation-message-for="ClosingDate" class="govuk-error-message"></span>
-
-                    <div class="govuk-date-input">
+                    <div class="govuk-date-input govuk-!-margin-top-3">
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="ClosingDay" class="govuk-label govuk-date-input__label">Day</label>
@@ -55,23 +47,18 @@
                     </div>
                 </fieldset>
             </div>
-
             <div esfa-validation-marker-for="StartDate" class="govuk-form-group">
                 <fieldset class="govuk-fieldset">
-                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold">Apprenticeship start date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
-
+                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-margin-bottom-3">Apprenticeship start date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
                     <p asp-show="@Model.CanShowTrainingHint" class="govuk-hint">
                         Start date must be on or before @Model.TrainingEffectiveToDate as this is the last day for new starters for the training course you have selected.
                     </p>
                     <p asp-show="@Model.CanShowTrainingErrorHint" class="govuk-hint">
                         If you don’t want to change the start date, you can change the <a asp-route="@RouteNames.Training_Get" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" class="govuk-link">training course.</a>.
                     </p>
-
                     <div class="govuk-hint">For example, @exampleStartingDate.AsInputHintDisplayDate()</div>
-
                     <span esfa-validation-message-for="StartDate" class="govuk-error-message"></span>
-
-                    <div class="govuk-date-input">
+                    <div class="govuk-date-input govuk-!-margin-top-3">
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="StartDay" class="govuk-label govuk-date-input__label">Day</label>
@@ -93,7 +80,6 @@
                     </div>
                 </fieldset>
             </div>
-            
             <div class="govuk-button-group">
                 <button type="submit" class="govuk-button save-button" esfa-automation="continue-button">@Model.PageInfo.SubmitButtonText</button>
                 <a asp-show="@Model.PageInfo.IsWizard" asp-route="@RouteNames.Dashboard_Get"  asp-route-employerAccountId="@Model.EmployerAccountId" class="govuk-link govuk-link--no-visited-state">Cancel</a>
