@@ -1,6 +1,5 @@
 @using Esfa.Recruit.Vacancies.Client.Domain.Entities
 @model DisplayVacancyViewModel
-
 @functions {
     void RenderMapSection()
     {
@@ -17,7 +16,6 @@
         </details>
     }
 }
-
 <div class="app-preview-wrap">
     <govuk-tag-foundation asp-show="@Model.ApprenticeshipType.IsFoundation()" class="govuk-!-margin-bottom-6" />
     <h1 id="previewTitle" class="govuk-heading-l faa-vacancy__title">@Model.Title</h1>
@@ -185,7 +183,7 @@
                     As an apprentice, you’ll work at a company and get hands-on experience. You’ll gain new skills and
                     work alongside experienced staff.
                 </p>
-                <h3 class="govuk-heading-s">What you’ll do at work</h3>
+                <h3 class="govuk-heading-s">What will the apprentice do on a normal working day</h3>
                 <p>@Html.Raw(Model.VacancyDescription)</p>
                 <h3 class="govuk-heading-s">Where you’ll work</h3>
                 @switch (Model.AvailableWhere)
