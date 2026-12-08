@@ -35,7 +35,7 @@ public class ApplicationReviewsController(IApplicationReviewsOrchestrator orches
     }
 
     [HttpPost("unsuccessful", Name = RouteNames.ApplicationReviewsToUnsuccessful_Post)]
-    public async Task<IActionResult> ApplicationReviewsToUnsuccessfulAsync(ApplicationReviewsToUnsuccessfulViewModel rm)
+    public async Task<IActionResult> ApplicationReviewsToUnsuccessfulAsync(ApplicationReviewsToUnsuccessfulRequest rm)
     {
         if (!ModelState.IsValid)
         {

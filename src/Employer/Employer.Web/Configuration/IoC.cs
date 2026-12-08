@@ -48,7 +48,7 @@ public static class IoC
         services.AddFeatureToggle();
         services.AddFeatureManagement(configuration.GetSection("Features"));
 
-        services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>(); // Used by NLog to log out traceidentifier value.
+        services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>(); // Used by NLog to log out trace identifier value.
             
         RegisterServiceDeps(services, configuration);
         RegisterFluentValidators(services);
@@ -70,7 +70,7 @@ public static class IoC
         services.AddTransient<IFieldReviewHelper, FieldReviewHelper>();
         services.AddSingleton<IActionContextAccessor, ActionContextAccessor>();
         services.AddSingleton<IReviewFieldIndicatorService, ReviewFieldIndicatorService>();
-        services.AddSingleton<IVacancyLocationService, VacancyLocationService>();
+        services.AddSingleton<IEmployerVacancyLocationService, EmployerVacancyLocationService>();
     }
 
     private static void RegisterFluentValidators(IServiceCollection services)
