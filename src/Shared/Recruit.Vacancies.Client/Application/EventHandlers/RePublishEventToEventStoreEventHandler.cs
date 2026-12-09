@@ -8,13 +8,9 @@ using Microsoft.Extensions.Logging;
 
 namespace Esfa.Recruit.Vacancies.Client.Application.EventHandlers;
 
-public class RePublishEventToEventStoreEventHandler(
-    ILogger<RePublishEventToEventStoreEventHandler> logger,
-    IEventStore eventStore)
-    :
-        INotificationHandler<VacancyReviewApprovedEvent>,
-        INotificationHandler<VacancyClosedEvent>,
-        INotificationHandler<LiveVacancyUpdatedEvent>
+public class RePublishEventToEventStoreEventHandler(ILogger<RePublishEventToEventStoreEventHandler> logger,
+    IEventStore eventStore) : INotificationHandler<VacancyReviewApprovedEvent>, INotificationHandler<VacancyClosedEvent>
+        
 {
     public Task Handle(VacancyReviewApprovedEvent notification, CancellationToken cancellationToken)
         => HandleUsingEventStore(notification);
@@ -22,8 +18,6 @@ public class RePublishEventToEventStoreEventHandler(
     public Task Handle(VacancyClosedEvent notification, CancellationToken cancellationToken)
         => HandleUsingEventStore(notification);
 
-    public Task Handle(LiveVacancyUpdatedEvent notification, CancellationToken cancellationToken)
-        => HandleUsingEventStore(notification);
     private async Task HandleUsingEventStore(IEvent @event)
     {
         logger.LogInformation("Re-publishing event {eventType} to event store", @event.GetType().Name);

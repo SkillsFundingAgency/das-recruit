@@ -153,7 +153,7 @@ public class CsvBuilder : ICsvBuilder
 
             csv.WriteField(value);
         }
-        catch (Exception e)
+        catch
         {
             csv.WriteField(string.Empty);
         }
