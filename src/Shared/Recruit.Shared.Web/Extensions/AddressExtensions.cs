@@ -25,7 +25,7 @@ public static class AddressExtensions
 
     public static Address ConvertToDomainAddress(this Projections.EditVacancyInfo.Address address)
     {
-        return new Address() {
+        return new Address {
             AddressLine1 = address.AddressLine1,
             AddressLine2 = address.AddressLine2,
             AddressLine3 = address.AddressLine3,
@@ -72,7 +72,7 @@ public static class AddressExtensions
             ? null
             : new Address
             {
-                AddressLine1 = addressItem.AddressLine1,
+                AddressLine1 = string.IsNullOrWhiteSpace(addressItem.AddressLine1) ? addressItem.Organisation : addressItem.AddressLine1,
                 AddressLine2 = addressItem.AddressLine2AndLine3,
                 AddressLine3 = addressItem.PostTown,
                 AddressLine4 = addressItem.County,
