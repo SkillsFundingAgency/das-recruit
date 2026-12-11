@@ -54,6 +54,7 @@
                         You may want to <a asp-route="@RouteNames.Training_Get" asp-route-vacancyId="@Model.VacancyId" asp-route-ukprn="@Model.Ukprn" asp-route-wizard="@Model.PageInfo.IsWizard" class="govuk-link govuk-link--no-visited-state">find different apprenticeship training</a>.
                     </p>
                     <span class="govuk-hint">For example, @exampleStartingDate.AsInputHintDisplayDate()</span>
+                    <span esfa-validation-message-for="StartDate" class="govuk-error-message govuk-!-margin-top-3"></span>
                     <div class="govuk-date-input govuk-!-margin-top-3">
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">

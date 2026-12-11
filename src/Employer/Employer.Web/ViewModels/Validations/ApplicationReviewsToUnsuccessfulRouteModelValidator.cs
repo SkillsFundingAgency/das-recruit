@@ -7,10 +7,8 @@ namespace Esfa.Recruit.Employer.Web.ViewModels.Validations;
 
 public class ApplicationReviewsToUnsuccessfulRouteModelValidator : AbstractValidator<ApplicationReviewsToUnsuccessfulRequest>
 {
-    public ApplicationReviewsToUnsuccessfulRouteModelValidator()
-    {
+    public ApplicationReviewsToUnsuccessfulRouteModelValidator() =>
         RuleFor(x => x.ApplicationsToUnsuccessful)
             .Must(apps => apps != null && apps.Any())
             .WithMessage(ApplicationReviewValidator.ApplicationReviewsToUnsuccessful);
-    }
 }

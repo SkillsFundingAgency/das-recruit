@@ -12,11 +12,9 @@ namespace Esfa.Recruit.Employer.Web.Orchestrators;
 public interface IApplicationReviewsOrchestrator
 {
     Task<ApplicationReviewsToUnsuccessfulViewModel> GetApplicationReviewsToUnsuccessfulViewModelAsync(VacancyRouteModel rm, SortColumn sortColumn, SortOrder sortOrder);
-    Task<ApplicationReviewsToUnsuccessfulConfirmationViewModel> GetApplicationReviewsToUnsuccessfulConfirmationViewModelAsync(ApplicationReviewsToUnsuccessfulRouteModel rm);
     Task<ApplicationReviewsFeedbackViewModel> GetApplicationReviewsFeedbackViewModel(ApplicationReviewsToUnsuccessfulRouteModel rm);
     Task PostApplicationReviewsToUnsuccessfulAsync(ApplicationReviewsToUnsuccessfulConfirmationViewModel request, VacancyUser user);
     Task PostApplicationReviewsStatus(ApplicationReviewsToUpdateStatusModel request, VacancyUser user, ApplicationReviewStatus? applicationReviewStatus, ApplicationReviewStatus? applicationReviewTemporaryStatus);
-    Task PostApplicationReviewPendingUnsuccessfulFeedback(ApplicationReviewStatusModel request, VacancyUser user, ApplicationReviewStatus applicationReviewStatus);
     Task<bool> IsAllApplicationReviewsHasOutcomeAsync(Guid vacancyId);
 }
 
@@ -65,34 +63,13 @@ public class ApplicationReviewsOrchestrator(IRecruitVacancyClient client) : IApp
         };
     }
 
-    public async Task<ApplicationReviewsToUnsuccessfulConfirmationViewModel> GetApplicationReviewsToUnsuccessfulConfirmationViewModelAsync(ApplicationReviewsToUnsuccessfulRouteModel rm)
-    {
-        var applicationsToUnsuccessful =
-            await client.GetVacancyApplicationsForReferenceAndStatus(rm.VacancyId,
-                ApplicationReviewStatus.PendingToMakeUnsuccessful);
-
-        return new ApplicationReviewsToUnsuccessfulConfirmationViewModel
-        {
-            VacancyId = rm.VacancyId,
-            EmployerAccountId = rm.EmployerAccountId,
-            VacancyApplicationsToUnsuccessful = applicationsToUnsuccessful,
-            CandidateFeedback = string.IsNullOrWhiteSpace(applicationsToUnsuccessful.FirstOrDefault()!.CandidateFeedback)
-                ? Constants.DefaultCandidateFeedback
-                : applicationsToUnsuccessful.FirstOrDefault()?.CandidateFeedback,
-            IsMultipleApplications = applicationsToUnsuccessful.Count > 1
-        };
-    }
+    
     public async Task PostApplicationReviewsStatus(ApplicationReviewsToUpdateStatusModel request, VacancyUser user, ApplicationReviewStatus? applicationReviewStatus, ApplicationReviewStatus? applicationReviewTemporaryStatus)
     {
         var vacancy = await client.GetVacancyAsync(request.VacancyId);
         await client.SetApplicationReviewsStatus(vacancy!.VacancyReference!.Value, request.ApplicationReviewIds, user, applicationReviewStatus, request.VacancyId,applicationReviewTemporaryStatus);
     }
         
-    public async Task PostApplicationReviewPendingUnsuccessfulFeedback(ApplicationReviewStatusModel request, VacancyUser user, ApplicationReviewStatus applicationReviewStatus)
-    {
-        await client.SetApplicationReviewsPendingUnsuccessfulFeedback(user, applicationReviewStatus, request.VacancyId, request.CandidateFeedback);
-    }
-
     public async Task PostApplicationReviewsToUnsuccessfulAsync(ApplicationReviewsToUnsuccessfulConfirmationViewModel request, VacancyUser user)
     {
         await client.SetApplicationReviewsToUnsuccessful(request.VacancyApplicationsToUnsuccessful.Select(c => c.ApplicationReviewId), request.CandidateFeedback, user, request.VacancyId);
