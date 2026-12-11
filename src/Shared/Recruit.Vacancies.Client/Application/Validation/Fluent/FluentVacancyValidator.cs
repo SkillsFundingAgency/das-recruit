@@ -48,21 +48,9 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
         CrossFieldValidations();
     }
 
-    private string VacancyContext
-    {
-        get
-        {
-            return "apprenticeship";
-        }
-    }
+    private static string VacancyContext => "apprenticeship";
 
-    private string ApplicantContext
-    {
-        get
-        {
-            return "apprentice";
-        }
-    }
+    private static string ApplicantContext => "apprentice";
 
     private void SingleFieldValidations()
     {
@@ -334,7 +322,7 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
             .WithMessage(vacancy =>
                 (vacancy.CanExtendStartAndClosingDates)
                     ? "Closing date cannot be in the past."
-                    : "Closing date should be at least 7 days in the future.")
+                    : "Enter an application closing date at least 7 days in the future")
             .WithErrorCode("18")
             .WithState(_ => VacancyRuleSet.ClosingDate)
             .RunCondition(VacancyRuleSet.ClosingDate);
@@ -344,11 +332,11 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
     {
         RuleFor(x => x.StartDate)
             .NotNull()
-            .WithMessage($"Enter when you expect the {ApplicantContext} to start")
+            .WithMessage("Enter an apprenticeship start date")
             .WithErrorCode("20")
             .WithState(_ => VacancyRuleSet.StartDate)
             .GreaterThan(v => v.ClosingDate)
-            .WithMessage("Start date cannot be before the closing date. We advise using a date more than 14 days from now.")
+            .WithMessage("The start date must be after the application closing date")
             .WithErrorCode("22")
             .WithState(_ => VacancyRuleSet.StartDate)
             .RunCondition(VacancyRuleSet.StartDate);
@@ -358,7 +346,7 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
     {
         RuleFor(x => x.ProgrammeId)
             .NotEmpty()
-            .WithMessage($"Enter a valid training course")
+            .WithMessage("Enter a valid training course")
             .WithErrorCode("25")
             .WithState(_ => VacancyRuleSet.TrainingProgramme)
             .RunCondition(VacancyRuleSet.TrainingProgramme);

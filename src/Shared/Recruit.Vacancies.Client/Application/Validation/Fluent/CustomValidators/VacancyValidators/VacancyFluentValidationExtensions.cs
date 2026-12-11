@@ -1,3 +1,4 @@
+using System;
 using Esfa.Recruit.Vacancies.Client.Application.Providers;
 using Esfa.Recruit.Vacancies.Client.Domain.Entities;
 using Esfa.Recruit.Vacancies.Client.Domain.Extensions;
@@ -13,18 +14,24 @@ namespace Esfa.Recruit.Vacancies.Client.Application.Validation.Fluent.CustomVali
 
 internal static class VacancyFluentValidationExtensions
 {
-    internal static IRuleBuilderInitial<Vacancy, Vacancy> ClosingDateMustBeLessThanStartDate(this IRuleBuilder<Vacancy, Vacancy> ruleBuilder)
+    internal static IRuleBuilderInitial<Vacancy, Vacancy> ClosingDateMustBeLessThanStartDate(
+        this IRuleBuilder<Vacancy, Vacancy> ruleBuilder)
     {
         return (IRuleBuilderInitial<Vacancy, Vacancy>)ruleBuilder.Custom((vacancy, context) =>
         {
-            if (vacancy.StartDate.Value.Date <= vacancy.ClosingDate.Value.Date)
+            var startDate = vacancy.StartDate?.Date;
+            var closingDate = vacancy.ClosingDate?.Date;
+
+            if (startDate is null || closingDate is null)
+                return;
+
+            if (startDate <= closingDate)
             {
-                var failure = new ValidationFailure(string.Empty, "The possible start date should be after the closing date")
+                context.AddFailure(new ValidationFailure(string.Empty, string.Empty)
                 {
                     ErrorCode = "24",
                     CustomState = VacancyRuleSet.StartDateEndDate
-                };
-                context.AddFailure(failure);
+                });
             }
         });
     }
@@ -58,7 +65,10 @@ internal static class VacancyFluentValidationExtensions
         });
     }
 
-    internal static IRuleBuilderInitial<Vacancy, Vacancy> TrainingMustBeActiveForCurrentDate(this IRuleBuilder<Vacancy, Vacancy> ruleBuilder, IApprenticeshipProgrammeProvider apprenticeshipProgrammesProvider, ITimeProvider timeProvider)
+    internal static IRuleBuilderInitial<Vacancy, Vacancy> TrainingMustBeActiveForCurrentDate(
+        this IRuleBuilder<Vacancy, Vacancy> ruleBuilder,
+        IApprenticeshipProgrammeProvider apprenticeshipProgrammesProvider,
+        ITimeProvider timeProvider)
     {
         return (IRuleBuilderInitial<Vacancy, Vacancy>)ruleBuilder.CustomAsync(async (vacancy, context, _) =>
         {
@@ -88,53 +98,50 @@ internal static class VacancyFluentValidationExtensions
             }
         });
     }
-        
-    internal static IRuleBuilderInitial<Vacancy, Vacancy> TrainingMustBeActiveForStartDate(this IRuleBuilder<Vacancy, Vacancy> ruleBuilder, IApprenticeshipProgrammeProvider apprenticeshipProgrammesProvider)
+
+    internal static IRuleBuilderInitial<Vacancy, Vacancy> TrainingMustBeActiveForStartDate(
+        this IRuleBuilder<Vacancy, Vacancy> ruleBuilder,
+        IApprenticeshipProgrammeProvider apprenticeshipProgrammesProvider)
     {
         return (IRuleBuilderInitial<Vacancy, Vacancy>)ruleBuilder.CustomAsync(async (vacancy, context, _) =>
         {
-            if (!vacancy.StartDate.HasValue)
-            {
-                var failure = new ValidationFailure(string.Empty, "The start date must have a value")
-                {
-                    ErrorCode = ErrorCodes.TrainingExpiryDateMustExist,
-                    CustomState = VacancyRuleSet.TrainingExpiryDate,
-                    PropertyName = nameof(Vacancy.StartDate)
-                };
-                context.AddFailure(failure);
-            }
-                
-            var matchingProgramme = await apprenticeshipProgrammesProvider.GetApprenticeshipProgrammeAsync(vacancy.ProgrammeId);
+            var matchingProgramme = await apprenticeshipProgrammesProvider
+                .GetApprenticeshipProgrammeAsync(vacancy.ProgrammeId);
 
             if (matchingProgramme == null)
             {
-                var message = $"Training programme {vacancy.ProgrammeId} does not exist";
-                var failure = new ValidationFailure("Training", message)
+                context.AddFailure(new ValidationFailure("Training", $"Training programme {vacancy.ProgrammeId} does not exist")
                 {
                     ErrorCode = ErrorCodes.TrainingNotExist,
                     CustomState = VacancyRuleSet.TrainingProgramme,
                     PropertyName = "Training"
-                };
-                context.AddFailure(failure);
+                });
+                return;
             }
-                
-            if (matchingProgramme != null && ((matchingProgramme.LastDateStarts != null && matchingProgramme.LastDateStarts < vacancy.StartDate) ||
-                                              (matchingProgramme.EffectiveTo !=null && matchingProgramme.EffectiveTo < vacancy.StartDate)))
+
+            var expiryDate = GetProgrammeExpiryDate(matchingProgramme);
+
+            if (expiryDate != null && expiryDate < vacancy.StartDate)
             {
-                var dateToDisplay = matchingProgramme.LastDateStarts.HasValue 
-                    ? matchingProgramme.LastDateStarts.Value.AsGdsDate()
-                    : matchingProgramme.EffectiveTo.Value.AsGdsDate();
-                    
-                var message = $"Start date must be on or before {dateToDisplay} as this is the last day for new starters for the training course you have selected. If you don't want to change the start date, you can change the training course";
-                var failure = new ValidationFailure(string.Empty, message)
+                context.AddFailure(new ValidationFailure(string.Empty,
+                    $"Start date must be on or before {expiryDate.Value.AsGdsDate()} as this is the last day for new starters for the training course you have selected. If you don't want to change the start date, you can change the training course")
                 {
                     ErrorCode = ErrorCodes.TrainingExpiryDate,
                     CustomState = VacancyRuleSet.TrainingExpiryDate,
                     PropertyName = nameof(Vacancy.StartDate)
-                };
-                context.AddFailure(failure);
+                });
             }
         });
+    }
+
+    private static DateTime? GetProgrammeExpiryDate(IApprenticeshipProgramme programme)
+    {
+        if (programme.LastDateStarts.HasValue && programme.EffectiveTo.HasValue)
+            return programme.LastDateStarts.Value < programme.EffectiveTo.Value
+                ? programme.LastDateStarts.Value
+                : programme.EffectiveTo.Value;
+
+        return programme.LastDateStarts ?? programme.EffectiveTo;
     }
 
     internal static IRuleBuilderInitial<TrainingProvider, TrainingProvider> TrainingProviderMustExistInRoatp(this IRuleBuilder<TrainingProvider, TrainingProvider> ruleBuilder, ITrainingProviderSummaryProvider trainingProviderSummaryProvider)
