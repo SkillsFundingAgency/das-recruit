@@ -8,13 +8,12 @@ using Esfa.Recruit.Employer.Web.ViewModels.Vacancies;
 using Esfa.Recruit.Shared.Web.Models;
 using Esfa.Recruit.Vacancies.Client.Domain.Entities;
 using Esfa.Recruit.Vacancies.Client.Domain.Models;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Esfa.Recruit.Employer.Web.Controllers;
 
 [Route(RoutePaths.VacanciesRoutePath)]
-public class VacanciesController(VacanciesOrchestrator orchestrator, IWebHostEnvironment hostingEnvironment) : Controller
+public class VacanciesController(VacanciesOrchestrator orchestrator) : Controller
 {
     private const int PageSize = 25;
     private const int MinPage = 1;

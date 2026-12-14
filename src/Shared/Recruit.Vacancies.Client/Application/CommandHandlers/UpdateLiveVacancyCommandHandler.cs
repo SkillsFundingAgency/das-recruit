@@ -12,8 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace Esfa.Recruit.Vacancies.Client.Application.CommandHandlers;
 
-public class UpdateLiveVacancyCommandHandler(
-    ILogger<UpdateLiveVacancyCommandHandler> logger,
+public class UpdateLiveVacancyCommandHandler(ILogger<UpdateLiveVacancyCommandHandler> logger,
     IVacancyRepository repository,
     IMessaging messaging,
     ITimeProvider timeProvider,
@@ -33,14 +32,10 @@ public class UpdateLiveVacancyCommandHandler(
             await PublishLiveVacancyClosingDateChangedEventAsync(message);
         }
 
-        var liveVacancyUpdatedEvent = new LiveVacancyUpdatedEvent
-        {
-            VacancyId = message.Vacancy.Id,
-            VacancyReference = message.Vacancy.VacancyReference.Value,
-            UpdateKind = message.UpdateKind
-        };
-        await messaging.PublishEvent(liveVacancyUpdatedEvent);
-        await outerApiClient.Post(new PostLiveVacancyUpdatedEventRequest(new PostLiveVacancyUpdatedEventData(message.Vacancy.Id, message.Vacancy.VacancyReference.Value, message.UpdateKind)));
+        await outerApiClient.Post(new PostLiveVacancyUpdatedEventRequest(new PostLiveVacancyUpdatedEventData(
+            message.Vacancy.Id,
+            message.Vacancy.VacancyReference.GetValueOrDefault(),
+            message.UpdateKind)));
 
         return Unit.Value;
     }
@@ -48,13 +43,13 @@ public class UpdateLiveVacancyCommandHandler(
     private async Task PublishLiveVacancyClosingDateChangedEventAsync(UpdateLiveVacancyCommand message)
     {
         var vacancyId = message.Vacancy.Id;
-        var closingDate = message.Vacancy.ClosingDate.Value;
+        var closingDate = message.Vacancy.ClosingDate.GetValueOrDefault();
         logger.LogInformation("Changing vacancy {vacancyId} closing date to {closingDate}.", message.Vacancy.Id, closingDate);
 
         await messaging.PublishEvent(new LiveVacancyClosingDateChangedEvent
         {
             VacancyId = vacancyId,
-            VacancyReference = message.Vacancy.VacancyReference.Value,
+            VacancyReference = message.Vacancy.VacancyReference.GetValueOrDefault(),
             NewClosingDate = closingDate
         });
     }

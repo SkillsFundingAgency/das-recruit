@@ -46,8 +46,7 @@ public partial class VacancyClient(
     IProviderRelationshipsService providerRelationshipsService,
     IVacancyAnalyticsService vacancyAnalyticsService,
     IApplicationReadRepository applicationReadRepository,
-    IReportService reportService,
-    IGetProviderStatusClient providerStatusClient)
+    IReportService reportService)
     : IRecruitVacancyClient, IEmployerVacancyClient
 {
     public async Task UpdateDraftVacancyAsync(Vacancy vacancy, VacancyUser user)
