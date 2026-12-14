@@ -1,6 +1,4 @@
-﻿@using Esfa.Recruit.Shared.Web.TagHelpers
-@using Microsoft.AspNetCore.Mvc.TagHelpers
-
+﻿
 @model Esfa.Recruit.Employer.Web.ViewModels.Part1.AddLocation.EnterLocationManuallyViewModel
 
 @{
@@ -15,7 +13,7 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }) />
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames })" />
         <form asp-route="@RouteNames.EnterAddressManually_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" asp-route-origin="@Model.Origin">
             <fieldset class="govuk-fieldset">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
@@ -24,25 +22,25 @@
                         Enter a new location
                     </h1>
                 </legend>
-                <div esfa-validation-marker-for="AddressLine1" class="govuk-form-group">
+                <div esfa-validation-marker-for="AddressLine1" class="govuk-form-group" aria-describedby="error-message-AddressLine1">
                     <label asp-for="AddressLine1" class="govuk-label">Address line 1</label>
                     <span esfa-validation-message-for="AddressLine1" class="govuk-error-message"></span>
-                    <input asp-for="AddressLine1" class="govuk-input" type="text">
+                    <input asp-for="AddressLine1" class="govuk-input" type="text" aria-describedby="error-message-AddressLine1">
                 </div>
-                <div esfa-validation-marker-for="AddressLine2" class="govuk-form-group">
+                <div esfa-validation-marker-for="AddressLine2" class="govuk-form-group" aria-describedby="error-message-AddressLine2">
                     <label asp-for="AddressLine2" class="govuk-label">Address line 2 (optional)</label>
                     <span esfa-validation-message-for="AddressLine2" class="govuk-error-message"></span>
-                    <input asp-for="AddressLine2" class="govuk-input" type="text">
+                    <input asp-for="AddressLine2" class="govuk-input" type="text" aria-describedby="error-message-AddressLine2">
                 </div>
-                <div esfa-validation-marker-for="City" class="govuk-form-group">
+                <div esfa-validation-marker-for="City" class="govuk-form-group" aria-describedby="error-message-City">
                     <label asp-for="City" class="govuk-label">Town or city</label>
                     <span esfa-validation-message-for="City" class="govuk-error-message"></span>
-                    <input asp-for="City" class="govuk-input govuk-!-width-three-quarters" type="text">
+                    <input asp-for="City" class="govuk-input govuk-!-width-three-quarters" type="text" aria-describedby="error-message-City">
                 </div>
-                <div esfa-validation-marker-for="Postcode" class="govuk-form-group">
+                <div esfa-validation-marker-for="Postcode" class="govuk-form-group" aria-describedby="error-message-Postcode">
                     <label asp-for="Postcode" class="govuk-label">Postcode</label>
                     <span esfa-validation-message-for="Postcode" class="govuk-error-message"></span>
-                    <input asp-for="Postcode" class="govuk-input govuk-input--width-10" type="text">
+                    <input asp-for="Postcode" class="govuk-input govuk-input--width-10" type="text" aria-describedby="error-message-Postcode">
                 </div>
             </fieldset>
             <div class="govuk-button-group">

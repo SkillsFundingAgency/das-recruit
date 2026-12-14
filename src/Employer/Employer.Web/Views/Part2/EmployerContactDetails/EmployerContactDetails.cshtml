@@ -12,7 +12,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
 
         <h1 class="govuk-heading-xl">
@@ -21,20 +21,20 @@
         </h1>
         <p class="govuk-body govuk-!-margin-bottom-8">This should be someone an applicant can contact to ask questions about the apprenticeship position.</p>
         <form asp-route="@RouteNames.EmployerContactDetails_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.IsTaskList" novalidate>
-            <div esfa-validation-marker-for="EmployerContactName" class="govuk-form-group">
+            <div esfa-validation-marker-for="EmployerContactName" class="govuk-form-group" aria-describedby="error-message-EmployerContactName">
                 <label asp-for="EmployerContactName" class="govuk-label">Full name (optional)</label>
                 <span esfa-validation-message-for="EmployerContactName" class="govuk-error-message"></span>
-                <input asp-for="EmployerContactName" class="govuk-input govuk-!-width-three-quarters" maxlength="100" />
+                <input asp-for="EmployerContactName" class="govuk-input govuk-!-width-three-quarters" maxlength="100" aria-describedby="error-message-EmployerContactName"/>
             </div>
-            <div esfa-validation-marker-for="EmployerContactEmail" class="govuk-form-group">
+            <div esfa-validation-marker-for="EmployerContactEmail" class="govuk-form-group" aria-describedby="error-message-EmployerContactEmail">
                 <label asp-for="EmployerContactEmail" class="govuk-label">Email address (optional)</label>
                 <span esfa-validation-message-for="EmployerContactEmail" class="govuk-error-message"></span>
-                <input asp-for="EmployerContactEmail" class="govuk-input govuk-!-width-three-quarters" maxlength="100" />
+                <input asp-for="EmployerContactEmail" class="govuk-input govuk-!-width-three-quarters" maxlength="100" aria-describedby="error-message-EmployerContactEmail"/>
             </div>
-            <div esfa-validation-marker-for="EmployerContactPhone" class="govuk-form-group">
+            <div esfa-validation-marker-for="EmployerContactPhone" class="govuk-form-group" aria-describedby="error-message-EmployerContactPhone">
                 <label asp-for="EmployerContactPhone" class="govuk-label">Phone number (optional)</label>
                 <span esfa-validation-message-for="EmployerContactPhone" class="govuk-error-message"></span>
-                <input asp-for="EmployerContactPhone" class="govuk-input govuk-!-width-three-quarters" type="tel" maxlength="16" />
+                <input asp-for="EmployerContactPhone" class="govuk-input govuk-!-width-three-quarters" type="tel" maxlength="16" aria-describedby="error-message-EmployerContactPhone"/>
             </div>
             <div class="govuk-button-group govuk-!-margin-top-8">
                 <input type="submit" value="Save and continue" esfa-automation="btn-continue" class="govuk-button save-button" />

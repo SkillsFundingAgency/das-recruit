@@ -9,10 +9,10 @@ ViewBag.Title = "Are you sure you want to submit this job advert?"; }
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />  
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />  
         <form asp-route="@RouteNames.ApproveJobAdvert_Post" asp-all-route-data="@Model.RouteDictionary">           
             <div esfa-validation-marker-for="ApproveJobAdvert" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-ApproveJobAdvert">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
                         <h1 class="govuk-fieldset__heading">
                             Are you sure you want to submit this job advert?

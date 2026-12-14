@@ -34,7 +34,7 @@
                         Select your address
                     </label>
                     <span esfa-validation-message-for="SelectedLocation" class="govuk-error-message"></span>
-                    <select class="govuk-select" asp-for="SelectedLocation" name="SelectedLocation" id="selected-location">
+                    <select class="govuk-select" asp-for="SelectedLocation" name="SelectedLocation" id="selected-location" aria-describedby="error-message-SelectedLocation">
                         <option value="">Select your address</option>
                         @foreach (var location in Model.Locations)
                         {

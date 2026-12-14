@@ -10,7 +10,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-gird-column-two-thirds">
 
-        <partial name=@PartialNames.ValidationSummary model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
 
         <h1 class="govuk-heading-l govuk-!-margin-bottom-6">Manage your emails</h1>
         
@@ -18,7 +18,7 @@
         
         <form method="post" asp-route-employerAccountId="@Model.EmployerAccountId">
             <div esfa-validation-marker-for="HasAnySubscription" class="govuk-form-group" data-module="govuk-checkboxes">
-                <fieldset class="govuk-fieldset" aria-describedby="when-conditional-hint">
+                <fieldset class="govuk-fieldset" aria-describedby="when-conditional-hint error-message-HasAnySubscription">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         <h2 class="govuk-fieldset__heading">
                             When do you want to receive emails about your adverts and applications?
@@ -57,7 +57,7 @@
                         </div>
                         <div>
                             <div esfa-validation-marker-for="NotificationFrequency" class="govuk-checkboxes__conditional govuk-checkboxes__conditional--hidden" id="conditional-when-conditional">
-                                <fieldset class="govuk-fieldset" aria-describedby="when-conditional-hint">
+                                <fieldset class="govuk-fieldset" aria-describedby="when-conditional-hint error-message-NotificationFrequency">
                                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
                                         <h1 class="govuk-fieldset__heading">
                                             How often do you want to receive emails about new applications?
@@ -91,7 +91,7 @@
                 </fieldset>
             </div>
             <div esfa-validation-marker-for="NotificationScope" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-NotificationScope">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         <h2 class="govuk-fieldset__heading">
                             Which adverts do you want to receive emails about?

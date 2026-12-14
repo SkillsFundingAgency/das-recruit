@@ -5,7 +5,7 @@
 }
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
 
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">@Model.Title</h1>
         
@@ -13,7 +13,7 @@
         <form asp-route="@RouteNames.DeleteVacancy_Post" asp-all-route-data="@Model.RouteDictionary">
             <input type="hidden" name="Status" value="@Model.Status"/>
             <div esfa-validation-marker-for="ConfirmDeletion" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-ConfirmDeletion">
                     <span esfa-validation-message-for="ConfirmDeletion" class="govuk-error-message"></span>
                     <div class="govuk-radios">
                         <div class="govuk-radios__item">

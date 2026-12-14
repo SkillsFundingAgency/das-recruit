@@ -49,7 +49,7 @@
                             </div>
                             isFirstOrganisation = false;
                         }
-                        <input asp-show="@Model.CanOutputHiddenSelectedOrganisationIdField" type="hidden" asp-for="SelectedOrganisationId" />
+                        <input asp-show="@Model.CanOutputHiddenSelectedOrganisationIdField" type="hidden" asp-for="SelectedOrganisationId" aria-describedby="error-message-SelectedOrganisationId"/>
                     </div>
                 </fieldset>
             </div>

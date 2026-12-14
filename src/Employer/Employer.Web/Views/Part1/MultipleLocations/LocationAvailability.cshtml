@@ -1,9 +1,5 @@
 ﻿@using Esfa.Recruit.Employer.Web.ViewModels.Part1.MultipleLocations
-@using Esfa.Recruit.Employer.Web.ViewModels.Part1.RecruitNationally
-@using Esfa.Recruit.Shared.Web.Mappers
-@using Esfa.Recruit.Shared.Web.TagHelpers
 @using Esfa.Recruit.Vacancies.Client.Domain.Entities
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 
 @model LocationAvailabilityViewModel
 
@@ -20,18 +16,18 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState }) />
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })" />
         <partial name="@PartialNames.ReviewSummary" for="Review"/>
         <form asp-route="@RouteNames.MultipleLocations_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard">
             <div class="govuk-form-group" id="@nameof(LocationAvailabilityViewModel.SelectedAvailability)">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-SelectedAvailability">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
                         <h1 class="govuk-fieldset__heading govuk-heading-xl">
                             <span class="govuk-caption-l">@Model.ApprenticeshipTitle</span>
                             Where is this apprenticeship available?
                         </h1>
                     </legend>
-                    <div class="govuk-radios govuk-radios--conditional" data-module="radios" esfa-validation-marker-for="SelectedAvailability">
+                    <div class="govuk-radios govuk-radios--conditional" data-module="radios" esfa-validation-marker-for="SelectedAvailability" aria-describedby="error-message-SelectedAvailability">
                         <span esfa-validation-message-for="SelectedAvailability" class="govuk-error-message"></span>
                         <div class="govuk-radios">
 

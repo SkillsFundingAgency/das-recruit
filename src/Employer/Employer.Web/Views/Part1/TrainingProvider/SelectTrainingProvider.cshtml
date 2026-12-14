@@ -33,15 +33,15 @@
                 You must have agreed with this provider that they will deliver <b>@Model.Programme.Name</b>
             </p>
             <noscript>
-                <div class="govuk-form-group" id="non-js-search" esfa-validation-marker-for="Ukprn">
+                <div class="govuk-form-group" id="non-js-search" esfa-validation-marker-for="Ukprn" aria-describedby="error-message-Ukprn">
                     <label class="govuk-label" asp-for="Ukprn">
                         Training provider name or UKPRN
                     </label>
                     <span esfa-validation-message-for="Ukprn" class="govuk-error-message"></span>
-                    <input asp-for="Ukprn" type="text" maxlength="8" class="govuk-input govuk-input--width-10"/>
+                    <input asp-for="Ukprn" type="text" maxlength="8" class="govuk-input govuk-input--width-10" aria-describedby="error-message-Ukprn"/>
                 </div>
             </noscript>
-            <div class="govuk-form-group das-js-show" id="js-search" esfa-validation-marker-for="TrainingProviderSearch">
+            <div class="govuk-form-group das-js-show" id="js-search" esfa-validation-marker-for="TrainingProviderSearch" aria-describedby="error-message-TrainingProviderSearch">
                 <h2 class="govuk-heading-s govuk-!-margin-bottom-2">
                     <label asp-for="TrainingProviderSearch">
                         Training provider name or UKPRN

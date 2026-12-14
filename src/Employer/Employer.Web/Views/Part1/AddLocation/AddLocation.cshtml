@@ -1,6 +1,4 @@
 ﻿@using Esfa.Recruit.Shared.Web.Domain
-@using Esfa.Recruit.Shared.Web.TagHelpers
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 
 @model Esfa.Recruit.Employer.Web.ViewModels.Part1.AddLocation.AddLocationViewModel
 
@@ -17,7 +15,7 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState }) />
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })" />
         <form asp-route="@RouteNames.AddLocation_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" asp-route-origin="@Model.Origin">
 
             <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
@@ -29,13 +27,13 @@
             
             <div class="govuk-form-group">
                 <div esfa-validation-marker-for="Postcode" class="govuk-form-group">
-                    <div esfa-validation-marker-for="Postcode" class="govuk-form-group address-item govuk-form-group">
+                    <div esfa-validation-marker-for="Postcode" class="govuk-form-group address-item govuk-form-group" aria-describedby="error-message-Postcode">
                         <label asp-for="Postcode" class="govuk-label">Postcode</label>
                         <div class="govuk-hint">
                             For example SW1A 2AA
                         </div>
                         <span esfa-validation-message-for="Postcode" class="govuk-error-message"></span>
-                        <input asp-for="Postcode" class="govuk-input govuk-input--width-10" maxlength="8" />
+                        <input asp-for="Postcode" class="govuk-input govuk-input--width-10" maxlength="8" aria-describedby="error-message-Postcode"/>
                     </div>
                 </div>
                 <p class="govuk-body govuk-!-padding-top-5">

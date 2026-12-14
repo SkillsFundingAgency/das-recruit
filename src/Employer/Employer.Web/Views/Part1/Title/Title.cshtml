@@ -1,6 +1,5 @@
-﻿@using Esfa.Recruit.Shared.Web.Mappers
-@model Esfa.Recruit.Employer.Web.ViewModels.Part1.Title.TitleViewModel
-@inject ManageApprenticeshipsLinkHelper _externalLinksHelper;
+﻿@model Esfa.Recruit.Employer.Web.ViewModels.Part1.Title.TitleViewModel
+@inject ManageApprenticeshipsLinkHelper ExternalLinksHelper;
 @{
     ViewBag.Vpv = "/recruitment/employer/page-part1-title";
     ViewBag.Title = "What do you want to call this advert?";
@@ -22,12 +21,12 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames}' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames}" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />                       
   
         <form asp-route="@Model.FormPostRouteName" asp-route-employerAccountId="@Model.EmployerAccountId" asp-route-wizard="@Model.PageInfo.IsWizard" novalidate>
             <div class="govuk-character-count" data-module="govuk-character-count" data-maxlength="100">
-                <div class="govuk-form-group" esfa-validation-marker-for="Title">
+                <div class="govuk-form-group" esfa-validation-marker-for="Title" aria-describedby="error-message-Title">
                     <h1 class="govuk-label-wrapper"><label class="govuk-label govuk-label--xl" asp-for="Title">
                         What do you want to call this advert?
                         </label>
@@ -42,7 +41,7 @@
                         You must include the word ‘apprentice’ or ‘apprenticeship’.
                     </div>
                     <span esfa-validation-message-for="Title" class="govuk-error-message"></span>
-                    <input asp-for="Title" class="govuk-input govuk-js-character-count" type="text"  aria-describedby="Title-info Title-hint" />
+                    <input asp-for="Title" class="govuk-input govuk-js-character-count" type="text" aria-describedby="Title-info Title-hint error-message-Title" />
                 </div>
                 <div id="Title-info" class="govuk-hint govuk-character-count__message" aria-live="polite">
                     You can enter up to 100 characters

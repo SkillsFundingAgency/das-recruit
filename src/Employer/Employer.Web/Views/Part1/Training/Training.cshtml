@@ -1,7 +1,7 @@
 ﻿@using Microsoft.Extensions.Options
 
 @model Esfa.Recruit.Employer.Web.ViewModels.Part1.Training.TrainingViewModel
-@inject IOptions<ExternalLinksConfiguration> externalLinks;
+@inject IOptions<ExternalLinksConfiguration> ExternalLinks;
 
 @{ 
     ViewBag.Vpv = "/recruitment/employer/page-training";
@@ -23,13 +23,13 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
         <vacancy-heading vacancy-title="@Model.VacancyTitle" heading="What training course will the apprentice take?" class="govuk-!-margin-bottom-6s" />
         <form asp-route="@RouteNames.Training_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" novalidate>
             <p class="govuk-body govuk-!-margin-bottom-8">
                 If you have not found training for this apprenticeship, you can use the
-                <a class="govuk-link govuk-link--no-visited-state" href="@externalLinks.Value.FindApprenticeshipTrainingUrl" target="_blank">Find apprenticeship training service (opens in new tab)</a>.
+                <a class="govuk-link govuk-link--no-visited-state" href="@ExternalLinks.Value.FindApprenticeshipTrainingUrl" target="_blank">Find apprenticeship training service (opens in new tab)</a>.
             </p>
             <div esfa-validation-marker-for="SelectedProgrammeId" class="govuk-form-group">
                 <h2 class="govuk-heading-s govuk-!-margin-bottom-2">
@@ -39,7 +39,7 @@
                 </h2>
                 <span esfa-validation-message-for="SelectedProgrammeId" class="govuk-error-message"></span>
                 <div class="govuk-!-margin-bottom-2">
-                    <select asp-for="SelectedProgrammeId" class="govuk-select app-autocomplete">
+                    <select asp-for="SelectedProgrammeId" class="govuk-select app-autocomplete" aria-describedby="error-message-SelectedProgrammeId">
                         <option value="">Please select</option>
                         @foreach (var programme in Model.Programmes)
                         {

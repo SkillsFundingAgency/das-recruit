@@ -4,26 +4,20 @@
     ViewBag.Title = "How the apprentice will train";
     ViewBag.ZenDeskLabel = "recruit-description-of-the-apprenticeship";
 }
-
 @section BackLink
 {
     <a asp-show="@(!Model.IsTaskListCompleted)" asp-route="@RouteNames.VacancyWorkDescription_Index_Get" asp-all-route-data="@Model.RouteDictionary" esfa-automation="link-back" class="govuk-back-link">Back</a>
     <a asp-show="@Model.IsTaskListCompleted" asp-route="@RouteNames.EmployerCheckYourAnswersGet" asp-all-route-data="@Model.RouteDictionary" esfa-automation="link-back" class="govuk-back-link">Back</a>
 }
-
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
-
         <h1 class="govuk-heading-xl">
             <span class="govuk-caption-l">@Model.Title</span>
             How the apprentice will train
         </h1>
-
          <form asp-route="@RouteNames.VacancyHowTheApprenticeWillTrain_Index_Post" asp-all-route-data="@Model.RouteDictionary">
-        
              <div esfa-validation-marker-for="TrainingDescription" class="govuk-form-group">
                  <label asp-for="TrainingDescription" class="govuk-label govuk-!-font-weight-bold govuk-!-margin-bottom-5">The apprentice’s training plan (optional)</label>
                  <p class="govuk-body">If you’ve agreed the apprentice’s training, include:</p>
@@ -35,9 +29,8 @@
                      If you do not enter anything, we’ll display a message saying that the training schedule has not been agreed yet.
                  </div>
                  <span esfa-validation-message-for="TrainingDescription" class="govuk-error-message"></span>
-                 <textarea asp-for="TrainingDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" ></textarea>
+                  <textarea asp-for="TrainingDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" aria-describedby="error-message-TrainingDescription"></textarea>
              </div>
-             
              <div esfa-validation-marker-for="AdditionalTrainingDescription" class="govuk-form-group">
                  <label asp-for="AdditionalTrainingDescription" class="govuk-label govuk-!-font-weight-bold govuk-!-margin-bottom-5">Additional training information (optional)</label>
                  <p class="govuk-body">This could include:</p>
@@ -47,9 +40,8 @@
                  </ul>
                  <p class="govuk-body">Do not include what the training course will teach. We’ll automatically display the skills an apprentice will learn during this course.</p>
                  <span esfa-validation-message-for="AdditionalTrainingDescription" class="govuk-error-message"></span>
-                 <textarea asp-for="AdditionalTrainingDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" ></textarea>
+                  <textarea asp-for="AdditionalTrainingDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" aria-describedby="error-message-AdditionalTrainingDescription"></textarea>
              </div>
-
              <div class="govuk-button-group">
                 <input type="submit" value="Save and continue" esfa-automation="btn-continue" class="govuk-button save-button" />
                 <a asp-show="@(!Model.IsTaskListCompleted)" asp-route="@RouteNames.Dashboard_Get" asp-route-employerAccountId="@Model.EmployerAccountId" class="govuk-link govuk-link--no-visited-state">Cancel</a>
@@ -58,7 +50,6 @@
         </form>
     </div>
 </div>
-
 @section FooterJS 
 {
     <script src="/lib/tinymce-4.9.2/tinymce.min.js" no-cdn></script>

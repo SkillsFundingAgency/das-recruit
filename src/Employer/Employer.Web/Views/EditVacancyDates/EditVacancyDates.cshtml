@@ -15,12 +15,12 @@
             <span class="govuk-caption-l">@Model.Title</span>
             Edit advert dates
         </h1>
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel {ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames}'/>
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel {ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames}"/>
         <div class="govuk-form-group govuk-!-margin-top-6">
             <form asp-route="@RouteNames.VacancyEditDates_Post" asp-all-route-data="@Model.RouteDictionary" novalidate>
                 <input type="hidden" asp-for="Title"/>
                 <div esfa-validation-marker-for="ClosingDate" class="govuk-form-group">
-                    <fieldset class="govuk-fieldset" aria-describedby="closing-hint" role="group">
+                    <fieldset class="govuk-fieldset" aria-describedby="closing-hint error-message-ClosingDate" role="group">
                         <label class="govuk-label govuk-!-font-weight-bold" for="shortDescription">
                             Application closing date
                         </label>
@@ -65,7 +65,7 @@
                     </fieldset>
                 </div>
                 <div esfa-validation-marker-for="StartDate" class="govuk-form-group">
-                    <fieldset class="govuk-fieldset" aria-describedby="closing-hint" role="group">
+                    <fieldset class="govuk-fieldset" aria-describedby="closing-hint error-message-StartDate" role="group">
                         <label class="govuk-label govuk-!-font-weight-bold" for="shortDescription">
                             Apprenticeship start date
                         </label>

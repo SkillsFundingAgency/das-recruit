@@ -36,7 +36,7 @@
             @Html.HiddenFor(model => model.CandidateFeedback)
             @Html.HiddenFor(model => model.Name)
             <div esfa-validation-marker-for="NotifyCandidate" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-NotifyCandidate">
                     <span esfa-validation-message-for="NotifyCandidate" class="govuk-error-message"></span>
                     <div class="govuk-radios">
                         <div class="govuk-radios__item">
