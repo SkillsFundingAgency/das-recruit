@@ -14,7 +14,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
         
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
 
         <h1 class="govuk-heading-xl">
@@ -28,7 +28,7 @@
                 <label asp-for="VacancyDescription" class="govuk-label govuk-!-margin-bottom-5">List the tasks an apprentice will do on a normal day while working.</label>
                 <div class="govuk-hint">Use bullet points to list typical daily tasks</div>
                 <span esfa-validation-message-for="VacancyDescription" class="govuk-error-message"></span>
-                <textarea asp-for="VacancyDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" ></textarea>
+                <textarea asp-for="VacancyDescription" class="govuk-textarea html-editor" rows="5" maxlength="4000" aria-describedby="error-message-VacancyDescription"></textarea>
             </div>
             
             <div class="govuk-button-group">

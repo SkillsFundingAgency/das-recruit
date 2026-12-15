@@ -23,12 +23,12 @@
             </govuk-banner-heading>
         </govuk-banner>
         
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })/>
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })"/>
         <partial name="@PartialNames.ReviewSummary" for="Review"/>
         <form asp-route="@RouteNames.AddOneLocation_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard">
 
             <div class="govuk-form-group" id="@nameof(LocationAvailabilityViewModel.SelectedAvailability)">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-SelectedLocation">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
                         <h1 class="govuk-fieldset__heading govuk-heading-xl">
                             <span class="govuk-caption-l">@Model.ApprenticeshipTitle</span>
@@ -38,7 +38,7 @@
                     <p class="govuk-body govuk-hint">
                         Select one location
                     </p>
-                    <div class="govuk-radios govuk-radios--conditional" data-module="radios" esfa-validation-marker-for="SelectedLocation">
+                    <div class="govuk-radios govuk-radios--conditional" data-module="radios" esfa-validation-marker-for="SelectedLocation" aria-describedby="error-message-SelectedLocation">
                         <span esfa-validation-message-for="SelectedLocation" class="govuk-error-message"></span>
                         <div class="govuk-radios">
                             <partial asp-show="Model.AvailableLocations is { Count: <= 10 }" name="_AddressesView" model="Model"/>

@@ -28,14 +28,14 @@
             </govuk-inset>
         </div>
         <form asp-route="@RouteNames.ApplicationReviewFeedback_Post" asp-route-applicationReviewId="@Model.ApplicationReviewId" asp-route-employerAccountId="@Model.EmployerAccountId" asp-route-vacancyId="@Model.VacancyId">
-            @Html.HiddenFor(model => model.Outcome)
+            @Html.HiddenFor(model => model.Outcome, new { aria_describedby = "error-message-Outcome" })
             @Html.HiddenFor(model => model.Name)
             <span esfa-validation-message-for="Outcome" class="govuk-error-message"></span>
             <div esfa-validation-marker-for="CandidateFeedback" id="Employer-unsuccessful-candidate-feedback" class="govuk-form-group">
                 <div class="govuk-character-count" id="conditional-contact-3" data-module="govuk-character-count" data-maxwords="200">
                     <span esfa-validation-message-for="CandidateFeedback" class="govuk-error-message"></span>
                     <span class="govuk-label govuk-!-font-weight-bold">Your message to the applicant</span>
-                    <textarea asp-for="CandidateFeedback" class="govuk-textarea govuk-js-character-count" id="CandidateFeedback" name="CandidateFeedback" rows="8" aria-label="Candidate Feedback"></textarea>
+                    <textarea asp-for="CandidateFeedback" class="govuk-textarea govuk-js-character-count" id="CandidateFeedback" name="CandidateFeedback" rows="8" aria-label="Candidate Feedback" aria-describedby="error-message-CandidateFeedback"></textarea>
                     <div id="CandidateFeedback-info" class="govuk-hint govuk-character-count__message">
                         You have 200 words remaining
                     </div>

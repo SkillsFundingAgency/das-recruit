@@ -611,7 +611,7 @@
 <div asp-show="@Model.CanReview" class="govuk-body">
     <form asp-route="@RouteNames.EmployerCheckYourAnswersPost" asp-all-route-data="@Model.RouteDictionary">
         <div class="govuk-form-group @(ViewData.ModelState.ContainsKey("SubmitToEsfa") ? "govuk-form-group--error" : "")">
-            <fieldset class="govuk-fieldset">
+            <fieldset class="govuk-fieldset" aria-describedby="error-message-SubmitToEsfa">
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
                     <h1 class="govuk-fieldset__heading">
                         Choose an option
@@ -645,7 +645,7 @@
                         <div esfa-validation-marker-for="RejectedReason" class="govuk-form-group">
                             <span esfa-validation-message-for="RejectedReason" class="govuk-error-message"></span>
                             <textarea asp-for="RejectedReason" class="govuk-textarea character-count" rows="5"
-                                      data-val-length-max="200"></textarea>
+                                      data-val-length-max="200" aria-describedby="error-message-RejectedReason"></textarea>
                             <span class="govuk-body">You have </span>
                             <span class="govuk-body maxchar-count">200</span>
                             <span class="govuk-body maxchar-text"> characters remaining</span>

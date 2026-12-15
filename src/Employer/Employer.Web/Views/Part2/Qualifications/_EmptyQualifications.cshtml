@@ -1,7 +1,4 @@
-﻿@using Esfa.Recruit.Employer.Web.ViewModels.Part2.Qualifications
-@using Esfa.Recruit.Shared.Web.Mappers
-@using Esfa.Recruit.Vacancies.Client.Domain.Entities
-@model Esfa.Recruit.Employer.Web.ViewModels.Part2.Qualifications.QualificationsViewModel
+﻿@model Esfa.Recruit.Employer.Web.ViewModels.Part2.Qualifications.QualificationsViewModel
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
@@ -17,11 +14,11 @@
         <form method="post">
             @Html.HiddenFor(x => x.IsTaskListCompleted)
             <div esfa-validation-marker-for="AddQualificationRequirement" class="govuk-form-group govuk-!-margin-top-6">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-AddQualificationRequirement">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
                         Do you want to add any qualification requirements?
                     </legend>
-                    <span esfa-validation-message-for="AddQualificationRequirement" class="govuk-error-message"></span>
+                    <span esfa-validation-message-for="AddQualificationRequirement" class="govuk-error-message" aria-describedby="error-message-AddQualificationRequirement"></span>
                     <div class="govuk-radios" data-module="govuk-radios">
                         <div class="govuk-radios__item">
                             <input class="govuk-radios__input" id="AddQualificationRequirement" name="AddQualificationRequirement" type="radio" value="true" asp-for="AddQualificationRequirement">

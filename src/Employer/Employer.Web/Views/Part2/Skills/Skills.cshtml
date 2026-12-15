@@ -12,20 +12,20 @@
 }
 
 
-<partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState}' />
+<partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState}" />
 <partial name="@PartialNames.ReviewSummary" for="Review" />
 
 <span class="govuk-caption-l">@Model.Title</span>
 
 <form asp-route="@RouteNames.Skills_Post" asp-all-route-data="@Model.RouteDictionary" id="skillsForm" class="das-ajax-form">
-    <fieldset class="govuk-fieldset">
+    <fieldset class="govuk-fieldset" aria-describedby="error-message-Skills">
         <legend class="govuk-fieldset__legend govuk-fieldset__legend--xl">
             <h1 class="govuk-fieldset__heading">
                 What skills and personal qualities do applicants need to have?
             </h1>
         </legend>
         <p class="govuk-hint govuk-!-margin-top-5">Select all that apply or add your own</p>
-        <div esfa-validation-marker-for="Skills" class="govuk-form-group">
+        <div esfa-validation-marker-for="Skills" class="govuk-form-group" aria-describedby="error-message-Skills">
             <span esfa-validation-message-for="Skills" class="govuk-error-message"></span>
             <div class="govuk-grid-row">
                 <div class="govuk-grid-column-one-half">
@@ -57,10 +57,10 @@
     </fieldset>
 
     <p class="govuk-body govuk-!-margin-bottom-5">or</p>
-    <div esfa-validation-marker-for="AddCustomSkillName" class="govuk-form-group">
+    <div esfa-validation-marker-for="AddCustomSkillName" class="govuk-form-group" aria-describedby="error-message-AddCustomSkillName">
         <label asp-for="AddCustomSkillName" class="govuk-label govuk-!-font-weight-bold">Add a new desired skill or personal quality</label>
         <span esfa-validation-message-for="AddCustomSkillName" class="govuk-error-message"></span>
-        <input asp-for="AddCustomSkillName" value="@Model.AddCustomSkillName" type="text" class="govuk-input govuk-!-width-one-half" maxlength="30">
+        <input asp-for="AddCustomSkillName" value="@Model.AddCustomSkillName" type="text" class="govuk-input govuk-!-width-one-half" maxlength="30" aria-describedby="error-message-AddCustomSkillName">
         <button name="AddCustomSkillAction" id="add-custom-skill" value="AddCustomSkill" type="submit" class="govuk-button save-button">Add this skill</button>
     </div>
 

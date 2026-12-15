@@ -2,12 +2,12 @@
 @{ 
     ViewBag.Vpv = "/recruitment/employer/page-part1-training-first-vacancy";
     ViewBag.Title = "Have you already found apprenticeship training?";
-    ViewBag.ZenDeskLabel = "recruit-have-you-already-found-apprenticehip-training";
+    ViewBag.ZenDeskLabel = "recruit-have-you-already-found-apprenticeship-training";
 }
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
         <a asp-route="@RouteNames.Title_Get" asp-all-route-data="@Model.RouteDictionary" esfa-automation="link-back" class="govuk-back-link govuk-!-margin-top-0 govuk-!-margin-bottom-6">Back</a>
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
         <vacancy-heading vacancy-title="@Model.VacancyTitle" heading="Have you already found apprenticeship training?" class="govuk-!-margin-bottom-6" />
         <p class="govuk-body">If you’re looking to take on apprentices, you’ll need to provide training through a registered provider. If you haven't found training yet, we can help you to find it.</p>
         <form asp-route="@RouteNames.Training_First_Time_Post" asp-all-route-data="@Model.RouteDictionary" novalidate>

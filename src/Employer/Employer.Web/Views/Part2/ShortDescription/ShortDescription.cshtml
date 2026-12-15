@@ -10,13 +10,12 @@
 }
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
         <h1 class="govuk-heading-xl">
             <span class="govuk-caption-xl">@Model.Title</span>
             Summary of the apprenticeship
         </h1>
-
         <p class="govuk-body">Write a few sentences that summarise your apprenticeship. This text will be the first thing applicants read when they open your advert.</p>
         <p class="govuk-body">
             You could include:
@@ -25,7 +24,6 @@
             <li>what your apprenticeship involves</li>
             <li>why the applicant should apply</li>
         </ul>
-
         <form asp-route="@RouteNames.ShortDescription_Post" asp-all-route-data="@Model.RouteDictionary">
             <div class="govuk-character-count" data-module="govuk-character-count" data-maxlength="350">
                 <div esfa-validation-marker-for="ShortDescription" class="govuk-form-group">
@@ -37,7 +35,7 @@
                         You must enter at least 50 characters.
                     </div>
                     <span esfa-validation-message-for="ShortDescription" class="govuk-error-message"></span>
-                    <textarea class="govuk-textarea govuk-js-character-count html-editor" asp-for="ShortDescription" rows="5" aria-describedby="ShortDescription-info ShortDescription-hint"></textarea>
+                    <textarea class="govuk-textarea govuk-js-character-count html-editor" asp-for="ShortDescription" rows="5" aria-describedby="error-message-ShortDescription ShortDescription-info ShortDescription-hint"></textarea>
                 </div>
                 <div id="ShortDescription-info" class="govuk-hint govuk-character-count__message" aria-live="polite">
                     You can enter up to 350 characters

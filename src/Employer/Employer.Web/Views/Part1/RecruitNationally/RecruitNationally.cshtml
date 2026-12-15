@@ -13,7 +13,7 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState }) />
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })" />
         <partial name="@PartialNames.ReviewSummary" for="Review"/>
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
             <span class="govuk-caption-l">@Model.ApprenticeshipTitle</span>
@@ -37,7 +37,7 @@
                         </label>
                     </h2>
                     <span esfa-validation-message-for="AdditionalInformation" class="govuk-error-message"></span>
-                    <textarea class="govuk-textarea govuk-js-character-count html-editor" asp-for="AdditionalInformation" rows="5" aria-describedby="AdditionalInformation-info"></textarea>
+                    <textarea class="govuk-textarea govuk-js-character-count html-editor" asp-for="AdditionalInformation" rows="5" aria-describedby="AdditionalInformation-info error-message-AdditionalInformation"></textarea>
                 </div>
                 <div id="AdditionalInformation-info" class="govuk-hint govuk-character-count__message" aria-live="polite">
                     You can enter up to 500 characters

@@ -19,7 +19,7 @@
         <vacancy-heading vacancy-title="@Model.Title" heading="How much will the apprentice be paid?" class="govuk-!-margin-bottom-6" />
         <form asp-route="@RouteNames.Wage_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" novalidate>
             <div esfa-validation-marker-for="WageType" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-WageType">
                     <span esfa-validation-message-for="WageType" class="govuk-error-message"></span>
                     <div class="govuk-radios govuk-radios--conditional" data-module="radios">
                         <div class="govuk-radios__item">

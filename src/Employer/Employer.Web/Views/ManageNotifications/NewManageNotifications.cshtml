@@ -15,7 +15,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <partial name=@PartialNames.ValidationSummary model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
 
         <govuk-banner asp-show="@Model.Updated" type="@BannerStyle.Success">
             <govuk-banner-heading>
@@ -59,7 +59,7 @@
                 </govuk-fieldset>
             </div>
             <div class="govuk-radios__conditional" data-module="govuk-radios" id="application-frequency-options">
-                <div class="govuk-form-group" esfa-validation-marker-for="ApplicationSubmittedFrequencyValue">
+                <div class="govuk-form-group" esfa-validation-marker-for="ApplicationSubmittedFrequencyValue" aria-describedby="error-message-ApplicationSubmittedFrequencyValue">
                     <govuk-fieldset>
                         <govuk-legend size="@HeadingSize.Small">How often do you want to receive emails about new applications?</govuk-legend>
                         <span esfa-validation-message-for="ApplicationSubmittedFrequencyValue" class="govuk-error-message"></span>

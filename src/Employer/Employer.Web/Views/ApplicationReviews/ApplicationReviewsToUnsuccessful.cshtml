@@ -47,7 +47,7 @@
             <div class="govuk-form-group" id="ApplicationsToUnsuccessful">
                 <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
                 <span esfa-validation-message-for="ApplicationsToUnsuccessful" class="govuk-error-message"></span>
-                <div esfa-validation-marker-for="ApplicationsToUnsuccessful" id="Multiple-unsuccessful-candidate-feedback" class="govuk-form-group">
+                <div esfa-validation-marker-for="ApplicationsToUnsuccessful" id="Multiple-unsuccessful-candidate-feedback" class="govuk-form-group" aria-describedby="error-message-ApplicationsToUnsuccessful">
                     <table class="govuk-table" aria-label="Unsuccessful applications" data-checkboxes-select-all>
                         <thead class="govuk-table__head">
                             <tr class="govuk-table__row">

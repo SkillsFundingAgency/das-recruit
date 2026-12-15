@@ -23,7 +23,7 @@
             </govuk-banner-heading>
         </govuk-banner>
         
-        <partial name="@PartialNames.ValidationSummary" model=@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })/>
+        <partial name="@PartialNames.ValidationSummary" model="@(new ValidationSummaryViewModel { ModelState = ViewData.ModelState })"/>
         <partial name="@PartialNames.ReviewSummary" for="Review"/>
         
         <form asp-route="@RouteNames.AddMoreThanOneLocation_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard">
@@ -33,7 +33,7 @@
             </h1>
             <p class="govuk-body govuk-!-padding-bottom-5">We’ll show your advert when someone searches for an apprenticeship in any of these locations.</p>
             <div class="govuk-form-group" id="@nameof(LocationAvailabilityViewModel.SelectedAvailability)">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-SelectedLocations">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
                         <h2 class="govuk-fieldset__heading govuk-heading-l">
                             Add locations
@@ -42,7 +42,7 @@
                     <p class="govuk-body govuk-hint">
                         Select up to 10 locations
                     </p>
-                    <div class="govuk-checkboxes govuk-checkboxes--conditional" data-module="checkboxes" esfa-validation-marker-for="SelectedLocations">
+                    <div class="govuk-checkboxes govuk-checkboxes--conditional" data-module="checkboxes" esfa-validation-marker-for="SelectedLocations" aria-describedby="error-message-SelectedLocations">
                         <span esfa-validation-message-for="SelectedLocations" class="govuk-error-message"></span>
                         <div class="govuk-checkboxes">
                             <partial asp-show="Model.AvailableLocations is { Count: <= 10 }" name="_AddressesView" model="Model"/>

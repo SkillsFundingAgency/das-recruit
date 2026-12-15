@@ -13,7 +13,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
        
-        <partial name="@PartialNames.ValidationSummary" model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
         <partial name="@PartialNames.ReviewSummary" for="Review" />
 
         <h1 class="govuk-heading-xl">
@@ -25,7 +25,7 @@
         <form asp-route="@RouteNames.ApplicationProcess_Post" asp-all-route-data="@Model.RouteDictionary" novalidate asp-route-wizard="@Model.IsTaskList">
 
             <div esfa-validation-marker-for="ApplicationMethod" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-ApplicationMethod">
                     <span esfa-validation-message-for="ApplicationMethod" class="govuk-error-message"></span>
                     <div class="govuk-radios govuk-radios--conditional" data-module="radios">
                         <div class="govuk-radios__item">
@@ -41,17 +41,17 @@
                             </label>
                         </div>
                         <div id="application-method-external-panel" class="govuk-radios__conditional govuk-radios__conditional--hidden">
-                            <div esfa-validation-marker-for="ApplicationUrl" class="govuk-form-group">
+                            <div esfa-validation-marker-for="ApplicationUrl" class="govuk-form-group" aria-describedby="error-message-ApplicationUrl">
                                 <label asp-for="ApplicationUrl" class="govuk-label govuk-!-font-weight-bold">Enter a link about the vacancy. The page should give applicants a way to apply</label>
                                 <div id="ApplicationUrl-hint" class="govuk-hint">Enter the full website address, including http:&#47;&#47; or https:&#47;&#47;</div>
                                 <span esfa-validation-message-for="ApplicationUrl" class="govuk-error-message"></span>
-                                <input asp-for="ApplicationUrl" class="govuk-input govuk-!-width-two-thirds" maxlength="2000" handle-errors-css />
+                                <input asp-for="ApplicationUrl" class="govuk-input govuk-!-width-two-thirds" maxlength="2000" handle-errors-css aria-describedby="error-message-ApplicationUrl"/>
                             </div>
                             <div class="govuk-character-count" data-module="govuk-character-count" data-maxlength="500">
                                 <div class="govuk-form-group" esfa-validation-marker-for="ApplicationInstructions">
                                     <label asp-for="ApplicationInstructions" class="govuk-label govuk-label--s govuk-!-font-weight-bold">Explain the application process (optional)</label>
                                     <span esfa-validation-message-for="ApplicationInstructions" class="govuk-error-message"></span>
-                                    <textarea class="govuk-textarea govuk-js-character-count" asp-for="ApplicationInstructions" rows="5" aria-describedby="ApplicationInstructions-info"></textarea>
+                                    <textarea class="govuk-textarea govuk-js-character-count" asp-for="ApplicationInstructions" rows="5" aria-describedby="ApplicationInstructions-info error-message-ApplicationInstructions"></textarea>
                                 </div>
                                 <div id="ApplicationInstructions-info" class="govuk-hint govuk-character-count__message" aria-live="polite">
                                     You can enter up to 500 characters

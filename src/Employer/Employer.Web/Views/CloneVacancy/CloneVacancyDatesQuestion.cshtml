@@ -6,7 +6,7 @@
 }
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <partial name=@PartialNames.ValidationSummary model='new ValidationSummaryViewModel { ModelState = ViewData.ModelState }' />
+        <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState }" />
         <span class="govuk-caption-xl">Clone advert @("VAC" + Model.VacancyReference)</span>
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">
             Does the new advert have the same closing date and start date?
@@ -21,7 +21,7 @@
         </p>
         <form asp-route="@RouteNames.CloneVacancyDatesQuestion_Post" asp-all-route-data="@Model.RouteDictionary">
             <div esfa-validation-marker-for="HasConfirmedClone" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
+                <fieldset class="govuk-fieldset" aria-describedby="error-message-HasConfirmedClone">
                     <span esfa-validation-message-for="HasConfirmedClone" class="govuk-error-message"></span>
                     <div class="govuk-radios govuk-radios--inline">
                         <div class="govuk-radios__item">
