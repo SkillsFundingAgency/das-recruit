@@ -591,11 +591,11 @@ public sealed class FluentVacancyValidator : AbstractValidator<Vacancy>
 
     private void ValidateDescription()
     {
-        const string messageText = "will do at work";
+        const string messageText = "do on a normal working day";
 
         RuleFor(x => x.Description)
             .NotEmpty()
-            .WithMessage($"Enter what the {ApplicantContext} {messageText}")
+            .WithMessage($"Enter what will the {ApplicantContext} {messageText}")
             .WithErrorCode("53")
             .WithState(_ => VacancyRuleSet.Description)
             .MaximumLength(4000)
