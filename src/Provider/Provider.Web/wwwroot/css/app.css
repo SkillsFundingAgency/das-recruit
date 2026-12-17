@@ -839,3 +839,7 @@ dd.govuk-summary-list__value .faa-user-content:first-child {
     gap: 17px;
     display: inline-flex;
 }
+
+.das-tag {
+    width: min-content;
+}

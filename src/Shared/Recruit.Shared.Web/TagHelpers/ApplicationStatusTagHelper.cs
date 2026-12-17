@@ -21,6 +21,7 @@ public class ApplicationStatusTagHelper : RaaTagsTagHelper
         await base.ProcessAsync(context, output);
 
         var modifier = GetModifierClass();
+        output.AddClass("das-tag", HtmlEncoder.Default);
 
         if (!string.IsNullOrEmpty(modifier))
         {
