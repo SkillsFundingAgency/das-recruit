@@ -767,3 +767,7 @@ dd.govuk-summary-list__value .faa-user-content:first-child {
 li p {
     margin-bottom: 0 !important;
 }
+
+.das-tag {
+    width: min-content;
+}
