@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace Esfa.Recruit.Provider.Web.RouteModel;
 
@@ -12,6 +13,7 @@ public class VacancyRouteModel
     [FromRoute]
     public Guid? VacancyId { get; set; }
 
+    [BindNever]
     public Dictionary<string, string> RouteDictionary
     {
         get

@@ -150,7 +150,7 @@ public class ApplicationReviewControllerTests
 
         // Assert
         Assert.That(redirectResult, Is.Not.Null);
-        Assert.That(RouteNames.ApplicationReviewConfirmation_Get, Is.EqualTo(redirectResult.RouteName));
+        Assert.That(RouteNames.ApplicationReviewFeedback_Get, Is.EqualTo(redirectResult.RouteName));
         Assert.That(_vacancyId, Is.EqualTo(redirectResult.RouteValues["VacancyId"]));
         Assert.That(_ukprn, Is.EqualTo(redirectResult.RouteValues["Ukprn"]));
         Assert.That(_applicationReviewId, Is.EqualTo(redirectResult.RouteValues["ApplicationReviewId"]));

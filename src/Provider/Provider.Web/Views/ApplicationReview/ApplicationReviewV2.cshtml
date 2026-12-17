@@ -292,7 +292,6 @@
                 </div>
                 @* Employer has declined to interview *@
                 <div asp-show="@Model.IsStatusEmployerUnsuccessful" esfa-validation-marker-for="Outcome" class="govuk-form-group">
-                    <input asp-for="Outcome" class="govuk-radios__input" id="Employer-outcome-unsuccessful" type="hidden" value="@ApplicationReviewStatus.EmployerUnsuccessful.ToString()" data-aria-controls="unsuccessful-candidate-feedback">
                     <div class="govuk-inset-text">
                         <p class="govuk-body">
                             The employer <span class="govuk-!-font-weight-bold">does not want to interview</span> this applicant.
