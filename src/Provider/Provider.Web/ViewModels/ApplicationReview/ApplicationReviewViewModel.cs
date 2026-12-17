@@ -4,7 +4,6 @@ using System.Linq;
 using Esfa.Recruit.Provider.Web.RouteModel;
 using Esfa.Recruit.Shared.Web.ViewModels.ApplicationReview;
 using Esfa.Recruit.Vacancies.Client.Domain.Entities;
-using Esfa.Recruit.Vacancies.Client.Domain.Extensions;
 
 namespace Esfa.Recruit.Provider.Web.ViewModels.ApplicationReview;
 
@@ -36,13 +35,13 @@ public class ApplicationReviewViewModel : VacancyRouteModel
     public List<WorkExperienceViewModel> WorkExperiences { get; set; }
     public ApprenticeshipTypes? ApprenticeshipType { get; set; } = ApprenticeshipTypes.Standard;
 
-    public bool HasNoQualifications => Qualifications.Any() == false;
-    public bool HasNoTrainingCourses => TrainingCourses.Any() == false;
-    public bool HasNoWorkExperience => WorkExperiences.Any() == false;
+    public bool HasNoQualifications => !Qualifications.Any();
+    public bool HasNoTrainingCourses => !TrainingCourses.Any();
+    public bool HasNoWorkExperience => !WorkExperiences.Any();
     public bool HasSkills => Skills.Any();
     public bool HasNoSkills => !HasSkills;
     public bool HasNoSupportRequirements => string.IsNullOrWhiteSpace(Support);
-    public bool CanNotChangeOutcome => (Status == ApplicationReviewStatus.Successful || Status == ApplicationReviewStatus.Unsuccessful);
+    public bool CanNotChangeOutcome => Status is ApplicationReviewStatus.Successful or ApplicationReviewStatus.Unsuccessful;
     public bool CanChangeOutcome => !CanNotChangeOutcome;
     public bool IsStatusEmployerUnsuccessful => Status == ApplicationReviewStatus.EmployerUnsuccessful;
     public bool IsStatusEmployerInterviewing => Status == ApplicationReviewStatus.EmployerInterviewing;
@@ -68,34 +67,28 @@ public class ApplicationReviewViewModel : VacancyRouteModel
     public bool HasAdditionalQuestions => !string.IsNullOrEmpty(AdditionalQuestion1) || !string.IsNullOrEmpty(AdditionalQuestion2);
     public bool HasAdditionalSecondQuestion => !string.IsNullOrEmpty(AdditionalQuestion2);
     public bool CanShowRadioButtonReview => Status == ApplicationReviewStatus.New;
-    public bool CanShowRadioButtonShared => (Status == ApplicationReviewStatus.New || Status == ApplicationReviewStatus.InReview);
-    public bool CanShowRadioButtonInterviewing => (Status == ApplicationReviewStatus.New || Status == ApplicationReviewStatus.InReview || Status == ApplicationReviewStatus.Shared || Status == ApplicationReviewStatus.EmployerInterviewing);
+    public bool CanShowRadioButtonShared => Status is ApplicationReviewStatus.New or ApplicationReviewStatus.InReview;
+    public bool CanShowRadioButtonInterviewing => Status is ApplicationReviewStatus.New or ApplicationReviewStatus.InReview or ApplicationReviewStatus.Shared or ApplicationReviewStatus.EmployerInterviewing or ApplicationReviewStatus.EmployerUnsuccessful;
     public string WhatIsYourInterest { get; set; }
     public List<WorkExperienceViewModel> Jobs { get; set; }
     public bool IsFaaV2Application { get; set; }
-    public bool HasNoJobs => Jobs.Any() == false;
+    public bool HasNoJobs => !Jobs.Any();
     public bool IsFoundation { get; set; }
     public List<string> CandidateAppliedLocations { get; set; } = [];
     public bool CanShowCandidateAppliedLocations => CandidateAppliedLocations != null && CandidateAppliedLocations.Any();
     public List<string> AppliedLocations => CandidateAppliedLocations;
 
-    public List<QualificationTypeDisplay> QualificationTypes
-    {
-        get
-        {
-            return
-            [
-                new QualificationTypeDisplay { Order = 1, QualificationType = "Degree", HeaderName = "Degree", IsMultiAdd = false, CanShowLevel = false, ShouldDisplayAdditionalInformationField= true },
-                new QualificationTypeDisplay { Order = 1, QualificationType = "Apprenticeship", HeaderName = "Apprenticeship", IsMultiAdd = false, CanShowLevel = false, ShouldDisplayAdditionalInformationField= true},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "A Level", HeaderName = "A Levels", IsMultiAdd = true , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "AS Level", HeaderName = "AS Levels", IsMultiAdd = true  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "T Level", HeaderName = "T Level", IsMultiAdd = false  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "BTEC", HeaderName = "BTEC", IsMultiAdd = false  , CanShowLevel = true, ShouldDisplayAdditionalInformationField= false},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "GCSE", HeaderName = "GCSEs", IsMultiAdd = true  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
-                new QualificationTypeDisplay { Order = 1, QualificationType = "Other", HeaderName = "Other", IsMultiAdd = false  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= true}
-            ];
-        }
-    }
+    public List<QualificationTypeDisplay> QualificationTypes =>
+    [
+        new() { Order = 1, QualificationType = "Degree", HeaderName = "Degree", IsMultiAdd = false, CanShowLevel = false, ShouldDisplayAdditionalInformationField= true },
+        new() { Order = 1, QualificationType = "Apprenticeship", HeaderName = "Apprenticeship", IsMultiAdd = false, CanShowLevel = false, ShouldDisplayAdditionalInformationField= true},
+        new() { Order = 1, QualificationType = "A Level", HeaderName = "A Levels", IsMultiAdd = true , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
+        new() { Order = 1, QualificationType = "AS Level", HeaderName = "AS Levels", IsMultiAdd = true  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
+        new() { Order = 1, QualificationType = "T Level", HeaderName = "T Level", IsMultiAdd = false  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
+        new() { Order = 1, QualificationType = "BTEC", HeaderName = "BTEC", IsMultiAdd = false  , CanShowLevel = true, ShouldDisplayAdditionalInformationField= false},
+        new() { Order = 1, QualificationType = "GCSE", HeaderName = "GCSEs", IsMultiAdd = true  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= false},
+        new() { Order = 1, QualificationType = "Other", HeaderName = "Other", IsMultiAdd = false  , CanShowLevel = false, ShouldDisplayAdditionalInformationField= true}
+    ];
 
     public class QualificationTypeDisplay
     {
@@ -108,61 +101,76 @@ public class ApplicationReviewViewModel : VacancyRouteModel
     }
     public List<QualificationGroup> BuildQualificationGroups()
     {
+        var qualificationsByType = Qualifications
+            .ToLookup(q => q.QualificationType, StringComparer.OrdinalIgnoreCase);
 
-        var qualificationGroups = new List<QualificationGroup>();
-            
-        foreach (var qualificationType in QualificationTypes.OrderBy(x => x.Order))
+        var groups = new List<QualificationGroup>();
+
+        foreach (var type in QualificationTypes.OrderBy(t => t.Order))
         {
-            if (Qualifications.All(x => !x.QualificationType.Equals(qualificationType.QualificationType, StringComparison.CurrentCultureIgnoreCase)))
+            var matching = qualificationsByType[type.QualificationType].ToList();
+
+            if (matching.Count == 0)
             {
                 continue;
             }
 
-            if (qualificationType.IsMultiAdd)
+            if (type.IsMultiAdd)
             {
-                var group = MapGroup(qualificationType, Qualifications.Where(x => x.QualificationType.Equals(qualificationType.QualificationType, StringComparison.CurrentCultureIgnoreCase)));
-                qualificationGroups.Add(group);
+                groups.Add(MapGroup(type, matching));
             }
             else
             {
-                foreach (var qualification in Qualifications.Where(x => x.QualificationType.Equals(qualificationType.QualificationType, StringComparison.CurrentCultureIgnoreCase)))
-                {
-                    var group = MapGroup(qualificationType, new[] { qualification });
-                    qualificationGroups.Add(group);
-                }
+                groups.AddRange(matching.Select(q => MapGroup(type, [q])));
             }
         }
 
-        return qualificationGroups;
+        return groups;
     }
-    private static QualificationGroup MapGroup(QualificationTypeDisplay qualificationType,
-        IEnumerable<QualificationViewModel> qualifications)
-    {
-        var result = new QualificationGroup
+
+    private static QualificationGroup MapGroup(QualificationTypeDisplay qualificationType, IEnumerable<QualificationViewModel> qualifications) =>
+        new()
         {
             DisplayName = qualificationType.HeaderName,
             QualificationType = qualificationType.QualificationType,
             ShowAdditionalInformation = qualificationType.ShouldDisplayAdditionalInformationField,
             AllowMultipleAdd = qualificationType.IsMultiAdd,
             ShowLevel = qualificationType.CanShowLevel,
-            Qualifications = qualifications
-                .Select(x => new QualificationViewModel
-                {
-                    Subject = x.Subject.Contains('|') ? x.Subject.Split('|')[1] : x.Subject,
-                    Grade = x.Grade,
-                    AdditionalInformation = x.AdditionalInformation,
-                    IsPredicted = x.IsPredicted,
-                    QualificationOrder = x.QualificationOrder
-                }).OrderBy(ord => ord.QualificationOrder).ToList()
+            Qualifications =
+            [
+                .. qualifications
+                    .OrderBy(q => q.QualificationOrder)
+                    .Select(q => new QualificationViewModel
+                    {
+                        Subject = GetDisplaySubject(q.Subject),
+                        Grade = q.Grade,
+                        AdditionalInformation = q.AdditionalInformation,
+                        IsPredicted = q.IsPredicted,
+                        QualificationOrder = q.QualificationOrder
+                    })
+            ]
         };
 
-        return result;
+    // Subjects can arrive as "code|name"; show the name segment.
+    private static string GetDisplaySubject(string subject)
+    {
+        var firstPipe = subject.IndexOf('|');
+        if (firstPipe < 0)
+        {
+            return subject;
+        }
+
+        var rest = subject.AsSpan(firstPipe + 1);
+        var secondPipe = rest.IndexOf('|');
+
+        return (secondPipe < 0 ? rest : rest[..secondPipe]).ToString();
     }
+
     public class QualificationGroup
     {
         public string QualificationType { get; set; }
         public string DisplayName { get; set; }
-        public List<QualificationViewModel> Qualifications { get; set; } = new List<QualificationViewModel>();
+        public List<QualificationViewModel> Qualifications { get; set; } = [];
         public bool AllowMultipleAdd { get; set; }
         public bool ShowAdditionalInformation { get; set; }
         public bool? ShowLevel { get; set; }

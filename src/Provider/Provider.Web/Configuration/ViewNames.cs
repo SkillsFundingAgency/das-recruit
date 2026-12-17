@@ -13,4 +13,6 @@ public class ViewNames
     public const string ApplicationWithdrawn = "ApplicationWithdrawn";
     public const string Dashboard = "Dashboard";
     public const string AdvertPreview = "AdvertPreview";
+    public const string ApplicationReview = "ApplicationReview";
+    public const string ApplicationReviewV2 = "ApplicationReviewV2";
 }
