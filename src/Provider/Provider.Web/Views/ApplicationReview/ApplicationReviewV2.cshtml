@@ -282,7 +282,6 @@
               class="govuk-!-margin-top-6">
 
             @* Progress the application *@
-            <div esfa-validation-marker-for="Outcome" class="govuk-form-group">
                 <h2 class="govuk-heading-l">Progress this application</h2>
                 @* Employer wants to interview *@
                 <div asp-show="@Model.IsStatusEmployerInterviewing">
@@ -303,6 +302,7 @@
                         </p>
                     </div>
                 </div>
+            <div esfa-validation-marker-for="Outcome" class="govuk-form-group" id="Outcome">
                 <fieldset class="govuk-fieldset">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
                         <h3 class="govuk-fieldset__heading govuk-!-margin-top-3 govuk-!-margin-bottom-0">What do you want to do with this application?</h3>
@@ -330,7 +330,6 @@
                     </div>
                 </fieldset>
             </div>
-
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
             <div class="govuk-button-group hide-print">
                 <button type="submit" class="govuk-button">Continue</button>

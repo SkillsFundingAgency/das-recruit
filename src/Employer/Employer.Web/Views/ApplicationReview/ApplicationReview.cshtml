@@ -246,7 +246,7 @@
 
         <form asp-show="@Model.CanChangeOutcome" asp-hide="@Model.HideRadioButtons" asp-route="@RouteNames.ApplicationReview_Post" asp-all-route-data="@Model.ApplicationRouteDictionary"  class="govuk-!-margin-top-6">
             <input type="hidden" asp-for="IsApplicationSharedByProvider"/>
-            <div esfa-validation-marker-for="Outcome" class="govuk-form-group">
+            <div esfa-validation-marker-for="Outcome" class="govuk-form-group" id="Outcome">
                 <fieldset class="govuk-fieldset">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
                         <h3 class="govuk-fieldset__heading">@Model.FormHeaderText</h3>
