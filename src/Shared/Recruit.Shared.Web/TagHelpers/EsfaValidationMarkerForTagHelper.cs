@@ -11,7 +11,7 @@ public class EsfaValidationMarkerForTagHelper : TagHelper
 {
     private const string ValidationForAttributeName = "esfa-validation-marker-for";
     private const string ClassAttributeIdentifier = "class";
-    private const string ErrorClassSpecifier = "govuk-form-group--error";
+    private const string ErrorClassSpecifier = "govuk-form-group--error govuk-!-margin-left-3";
         
     [HtmlAttributeNotBound]
     [ViewContext]

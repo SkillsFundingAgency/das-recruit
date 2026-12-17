@@ -21,8 +21,8 @@ public class DescriptionValidationTests : VacancyValidationTestsBase
     }
         
     [Test]
-    [TestCase(null, "will do at work")]
-    [TestCase("", "will do at work")]
+    [TestCase(null, "do on a normal working day")]
+    [TestCase("", "do on a normal working day")]
     public void DescriptionMustNotBeEmpty(string description, string errorMessage)
     {
         var vacancy = new Vacancy 

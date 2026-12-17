@@ -38,7 +38,7 @@ public class VacancyDescriptionOrchestrator(
         
         if (vacancy.Status == VacancyStatus.Referred)
         {
-            vm.Review = await reviewSummaryService.GetReviewSummaryViewModelAsync(vacancy.VacancyReference.Value,
+            vm.Review = await reviewSummaryService.GetReviewSummaryViewModelAsync(vacancy.VacancyReference.GetValueOrDefault(),
                 ReviewFieldMappingLookups.GetVacancyDescriptionFieldIndicators());
         }
 
