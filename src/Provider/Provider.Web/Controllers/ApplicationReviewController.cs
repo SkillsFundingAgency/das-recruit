@@ -19,88 +19,69 @@ namespace Esfa.Recruit.Provider.Web.Controllers;
 [Route(RoutePaths.AccountApplicationReviewRoutePath)]
 public class ApplicationReviewController(IApplicationReviewOrchestrator orchestrator) : Controller
 {
-    private const string TempDataArModel = "ApplicationReviewEditModel";
-
     [HttpGet("", Name = RouteNames.ApplicationReview_Get)]
     public async Task<IActionResult> ApplicationReview(ApplicationReviewRouteModel rm)
     {
         var vm = await orchestrator.GetApplicationReviewViewModelAsync(rm);
-        var viewName = vm.IsFaaV2Application ? "ApplicationReviewV2" : "ApplicationReview";
-        return View(viewName, vm);
+
+        return View(vm.IsFaaV2Application 
+            ? ViewNames.ApplicationReviewV2 
+            : ViewNames.ApplicationReview, vm);
     }
 
     [HttpPost("", Name = RouteNames.ApplicationReview_Post)]
     [Authorize(Policy = nameof(PolicyNames.HasContributorOrAbovePermission))]
-    public async Task<IActionResult> ApplicationReview(ApplicationReviewEditModel applicationReviewEditModel)
+    public async Task<IActionResult> ApplicationReview(ApplicationReviewEditModel editModel)
     {
         if (!ModelState.IsValid)
-        {
-            var vm = await orchestrator.GetApplicationReviewViewModelAsync(applicationReviewEditModel);
-            var viewName = vm.IsFaaV2Application ? "ApplicationReviewV2" : "ApplicationReview";
-            return View(viewName, vm);
-        }
+            return await ApplicationReviewViewAsync(editModel);
 
-        switch (applicationReviewEditModel.Outcome.GetValueOrDefault())
+        var routeValues = new { editModel.ApplicationReviewId, editModel.VacancyId, editModel.Ukprn };
+
+        switch (editModel.Outcome.GetValueOrDefault())
         {
             case ApplicationReviewStatus.Shared:
-                var shareApplicationsModel = new ShareApplicationReviewsRequest
-                {
-                    Ukprn = applicationReviewEditModel.Ukprn,
-                    VacancyId = applicationReviewEditModel.VacancyId,
-                    ApplicationsToShare = [applicationReviewEditModel.ApplicationReviewId]
-                };
                 return RedirectToRoute(RouteNames.ApplicationReviewsToShareConfirmation_Get,
-                    shareApplicationsModel);
+                    new ShareApplicationReviewsRequest
+                    {
+                        Ukprn = editModel.Ukprn,
+                        VacancyId = editModel.VacancyId,
+                        ApplicationsToShare = [editModel.ApplicationReviewId]
+                    });
 
             case ApplicationReviewStatus.InReview:
             case ApplicationReviewStatus.Interviewing:
-                var statusChangeInfo =
-                    await orchestrator.PostApplicationReviewStatusChangeModelAsync(applicationReviewEditModel,
-                        User.ToVacancyUser());
-                TempData.Add(TempDataKeys.ApplicationStatusChangedHeader,
-                    string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, statusChangeInfo.CandidateName,
-                        applicationReviewEditModel.Outcome.GetDisplayName()));
+                var statusChangeInfo = await orchestrator.PostApplicationReviewStatusChangeModelAsync(
+                    editModel, User.ToVacancyUser());
+
+                TempData[TempDataKeys.ApplicationStatusChangedHeader] = string.Format(
+                    InfoMessages.ApplicationStatusChangeBannerHeader,
+                    statusChangeInfo.CandidateName,
+                    editModel.Outcome.GetDisplayName());
+
                 return RedirectToRoute(RouteNames.VacancyManage_Get,
-                    new {applicationReviewEditModel.VacancyId, applicationReviewEditModel.Ukprn});
+                    new { editModel.VacancyId, editModel.Ukprn });
 
             case ApplicationReviewStatus.Successful:
-                TempData[TempDataArModel] = JsonConvert.SerializeObject(applicationReviewEditModel);
-                return RedirectToRoute(RouteNames.ApplicationReviewConfirmation_Get,
-                    new
-                    {
-                        applicationReviewEditModel.ApplicationReviewId, applicationReviewEditModel.VacancyId,
-                        applicationReviewEditModel.Ukprn
-                    });
+                StoreEditModel(editModel);
+                return RedirectToRoute(RouteNames.ApplicationReviewConfirmation_Get, routeValues);
 
             case ApplicationReviewStatus.EmployerUnsuccessful:
-                applicationReviewEditModel.Outcome = ApplicationReviewStatus.Unsuccessful;
-                TempData[TempDataArModel] = JsonConvert.SerializeObject(applicationReviewEditModel);
-                return RedirectToRoute(RouteNames.ApplicationReviewConfirmation_Get,
-                    new
-                    {
-                        applicationReviewEditModel.ApplicationReviewId, applicationReviewEditModel.VacancyId,
-                        applicationReviewEditModel.Ukprn
-                    });
-
             case ApplicationReviewStatus.Unsuccessful:
-                TempData[TempDataArModel] = JsonConvert.SerializeObject(applicationReviewEditModel);
-                return RedirectToRoute(RouteNames.ApplicationReviewFeedback_Get,
-                    new
-                    {
-                        applicationReviewEditModel.ApplicationReviewId, applicationReviewEditModel.VacancyId,
-                        applicationReviewEditModel.Ukprn
-                    });
+                editModel.Outcome = ApplicationReviewStatus.Unsuccessful;
+                StoreEditModel(editModel);
+                return RedirectToRoute(RouteNames.ApplicationReviewFeedback_Get, routeValues);
 
-            default:
-                var vm = await orchestrator.GetApplicationReviewViewModelAsync(applicationReviewEditModel);
-                return View(vm);
+            default: // New, EmployerInterviewing, PendingShared, PendingToMakeUnsuccessful, AllShared
+                return await ApplicationReviewViewAsync(editModel);
         }
     }
+
 
     [HttpGet("feedback", Name = RouteNames.ApplicationReviewFeedback_Get)]
     public async Task<IActionResult> ApplicationFeedback(ApplicationReviewRouteModel applicationReviewEditModel)
     {
-        if (TempData[TempDataArModel] is string model)
+        if (TempData[TempDataKeys.ApplicationReviewEditModel] is string model)
         {
             var applicationReviewEditViewModel = JsonConvert.DeserializeObject<ApplicationReviewEditModel>(model);
             var applicationReviewFeedbackViewModel =
@@ -170,10 +151,9 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
     }
 
     [HttpGet("status", Name = RouteNames.ApplicationReviewConfirmation_Get)]
-    public async Task<IActionResult> ApplicationStatusConfirmation(
-        ApplicationReviewRouteModel applicationReviewEditModel)
+    public async Task<IActionResult> ApplicationStatusConfirmation(ApplicationReviewRouteModel applicationReviewEditModel)
     {
-        if (TempData[TempDataArModel] is string model)
+        if (TempData[TempDataKeys.ApplicationReviewEditModel] is string model)
         {
             var applicationReviewEditViewModel = JsonConvert.DeserializeObject<ApplicationReviewEditModel>(model);
             var applicationStatusConfirmationViewModel =
@@ -191,8 +171,7 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
 
     [HttpPost("status", Name = RouteNames.ApplicationReviewConfirmation_Post)]
     [Authorize(Policy = nameof(PolicyNames.HasContributorOrAbovePermission))]
-    public async Task<IActionResult> ApplicationStatusConfirmation(
-        ApplicationReviewStatusConfirmationEditModel editModel)
+    public async Task<IActionResult> ApplicationStatusConfirmation(ApplicationReviewStatusConfirmationEditModel editModel)
     {
         if (!ModelState.IsValid)
         {
@@ -200,42 +179,52 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
             return View(vm);
         }
 
-        if (editModel.CanNotifyCandidate)
+        var routeValues = new { editModel.VacancyId, editModel.Ukprn };
+
+        if (!editModel.CanNotifyCandidate)
+            return RedirectToRoute(RouteNames.VacancyManage_Get, routeValues);
+
+        var statusChangeInfo = await orchestrator.PostApplicationReviewStatusChangeModelAsync(
+            editModel, User.ToVacancyUser());
+
+        if (statusChangeInfo.ShouldMakeOthersUnsuccessful)
         {
-            var statusChangeInfo =
-                await orchestrator.PostApplicationReviewStatusChangeModelAsync(editModel, User.ToVacancyUser());
-
-            if (statusChangeInfo.ShouldMakeOthersUnsuccessful)
-            {
-                TempData.Add(TempDataKeys.ApplicationReviewStatusInfoMessage,
-                    InfoMessages.ApplicationReviewSingleSuccessStatusHeader);
-                return RedirectToRoute(RouteNames.ApplicationReviewsToUnsuccessful_Get,
-                    new {editModel.VacancyId, editModel.Ukprn});
-            }
-
-            var isAllApplicationsHasOutcome =
-                await orchestrator.IsAllApplicationReviewsHasOutcomeAsync(editModel.VacancyId);
-            if (isAllApplicationsHasOutcome)
-            {
-                TempData.TryAdd(TempDataKeys.ArchiveVacancyInfoMessage,
-                    InfoMessages.VacancyApplicantsOutcomeNotified);
-                return RedirectToRoute(RouteNames.ArchiveVacancy_Get, new {editModel.VacancyId, editModel.Ukprn});
-            }
-
-            switch (editModel.Outcome)
-            {
-                case ApplicationReviewStatus.Successful:
-                    TempData.Add(TempDataKeys.ApplicationReviewSuccessStatusInfoMessage,
-                        InfoMessages.ApplicationReviewSingleSuccessStatusHeader);
-                    break;
-                default:
-                    TempData.Add(TempDataKeys.ApplicationReviewStatusInfoMessage,
-                        string.Format(InfoMessages.ApplicationReviewStatusHeader, statusChangeInfo.CandidateName,
-                            editModel.Outcome?.ToString().ToLower()));
-                    break;
-            }
+            TempData[TempDataKeys.ApplicationReviewStatusInfoMessage] =
+                InfoMessages.ApplicationReviewSingleSuccessStatusHeader;
+            return RedirectToRoute(RouteNames.ApplicationReviewsToUnsuccessful_Get, routeValues);
         }
 
-        return RedirectToRoute(RouteNames.VacancyManage_Get, new {editModel.VacancyId, editModel.Ukprn});
+        if (await orchestrator.IsAllApplicationReviewsHasOutcomeAsync(editModel.VacancyId))
+        {
+            TempData[TempDataKeys.ArchiveVacancyInfoMessage] =
+                InfoMessages.VacancyApplicantsOutcomeNotified;
+            return RedirectToRoute(RouteNames.ArchiveVacancy_Get, routeValues);
+        }
+
+        if (editModel.Outcome == ApplicationReviewStatus.Successful)
+        {
+            TempData[TempDataKeys.ApplicationReviewSuccessStatusInfoMessage] =
+                InfoMessages.ApplicationReviewSingleSuccessStatusHeader;
+        }
+        else
+        {
+            TempData[TempDataKeys.ApplicationReviewStatusInfoMessage] = string.Format(
+                InfoMessages.ApplicationReviewStatusHeader,
+                statusChangeInfo.CandidateName,
+                editModel.Outcome?.ToString().ToLowerInvariant());
+        }
+
+        return RedirectToRoute(RouteNames.VacancyManage_Get, routeValues);
+    }
+
+    private void StoreEditModel(ApplicationReviewEditModel editModel) =>
+        TempData[TempDataKeys.ApplicationReviewEditModel] = JsonConvert.SerializeObject(editModel);
+
+    private async Task<IActionResult> ApplicationReviewViewAsync(ApplicationReviewEditModel editModel)
+    {
+        var vm = await orchestrator.GetApplicationReviewViewModelAsync(editModel);
+        return View(vm.IsFaaV2Application 
+                    ? ViewNames.ApplicationReviewV2 
+                    : ViewNames.ApplicationReview, vm);
     }
 }

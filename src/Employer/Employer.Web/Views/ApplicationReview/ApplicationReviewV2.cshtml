@@ -345,75 +345,76 @@
             <a asp-route="@RouteNames.VacancyManage_Get" asp-route-employerAccountId="@Model.EmployerAccountId" class="govuk-button">Return to advert</a>
         </div>
         <form asp-show="@Model.CanChangeOutcome" asp-hide="@Model.HideRadioButtons" asp-route="@RouteNames.ApplicationReview_Post" asp-all-route-data="@Model.ApplicationRouteDictionary" class="govuk-!-margin-top-6">
-            <input type="hidden" asp-for="IsApplicationSharedByProvider"/>
+            <input type="hidden" asp-for="IsApplicationSharedByProvider" />
             <div class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
-                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-                        <h2 asp-show="@Model.IsApplicationShared" class="govuk-fieldset__heading">Do you want to interview this applicant?</h2>
-                        <h2 asp-hide="@Model.IsApplicationShared" class="govuk-fieldset__heading">What do you want to do with this application?</h2>
-                    </legend>
-                    <div id="sign-in-hint" class="govuk-hint" asp-show="@Model.IsApplicationShared">
-                        Your response will be shared with your training provider.
-                    </div>
-                    <span esfa-validation-message-for="Outcome" class="govuk-error-message"></span>
-                    <div class="govuk-radios govuk-radios--conditional" data-module="radios">
-                        <!-- Shared Options -->
-                        <div class="govuk-radios__item" asp-show="@Model.IsApplicationShared">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-interviewing" type="radio" value="@ApplicationReviewStatus.EmployerInterviewing.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.EmployerInterviewing ? "checked" : null)">
-                            <label for="outcome-interviewing" class="govuk-label govuk-radios__label">Yes</label>
-                            <div id="sign-in-item-hint" class="govuk-hint govuk-radios__hint">
-                                You'll be able to see the applicant's name and contact details.
+                <div esfa-validation-marker-for="Outcome" class="govuk-form-group" id="Outcome">
+                    <fieldset class="govuk-fieldset">
+                        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                            <h2 asp-show="@Model.IsApplicationShared" class="govuk-fieldset__heading">Do you want to interview this applicant?</h2>
+                            <h2 asp-hide="@Model.IsApplicationShared" class="govuk-fieldset__heading">What do you want to do with this application?</h2>
+                        </legend>
+                        <div id="sign-in-hint" class="govuk-hint" asp-show="@Model.IsApplicationShared">
+                            Your response will be shared with your training provider.
+                        </div>
+                        <span esfa-validation-message-for="Outcome" class="govuk-error-message"></span>
+                        <div class="govuk-radios govuk-radios--conditional" data-module="radios">
+                            <!-- Shared Options -->
+                            <div class="govuk-radios__item" asp-show="@Model.IsApplicationShared">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-interviewing" type="radio" value="@ApplicationReviewStatus.EmployerInterviewing.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.EmployerInterviewing ? "checked" : null)">
+                                <label for="outcome-interviewing" class="govuk-label govuk-radios__label">Yes</label>
+                                <div id="sign-in-item-hint" class="govuk-hint govuk-radios__hint">
+                                    You'll be able to see the applicant's name and contact details.
+                                </div>
                             </div>
-                        </div>
-                        <div class="govuk-radios__item" asp-show="@Model.IsApplicationShared">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-employer-unsuccessful" type="radio" value="@ApplicationReviewStatus.EmployerUnsuccessful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.EmployerUnsuccessful ? "checked" : null)" data-aria-controls="unsuccessful-candidate-feedback">
-                            <label for="outcome-unsuccessful" class="govuk-label govuk-radios__label">@Model.FormRadioButtonNoText</label>
-                        </div>
+                            <div class="govuk-radios__item" asp-show="@Model.IsApplicationShared">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-employer-unsuccessful" type="radio" value="@ApplicationReviewStatus.EmployerUnsuccessful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.EmployerUnsuccessful ? "checked" : null)" data-aria-controls="unsuccessful-candidate-feedback">
+                                <label for="outcome-unsuccessful" class="govuk-label govuk-radios__label">@Model.FormRadioButtonNoText</label>
+                            </div>
 
-                        <!-- Not Shared Options-->
-                        <div class="govuk-radios__item" asp-show="Model.CanShowRadioButtonReview">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-reviewed" type="radio" value="@ApplicationReviewStatus.InReview.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.InReview ? "checked" : null)">
-                            <label for="outcome-reviewed" class="govuk-label govuk-radios__label">Move to 'In review'</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-reviewed">
-                                Does not notify the applicant.
+                            <!-- Not Shared Options-->
+                            <div class="govuk-radios__item" asp-show="Model.CanShowRadioButtonReview">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-reviewed" type="radio" value="@ApplicationReviewStatus.InReview.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.InReview ? "checked" : null)">
+                                <label for="outcome-reviewed" class="govuk-label govuk-radios__label">Move to 'In review'</label>
+                                <div class="govuk-hint govuk-radios__hint" id="radio-status-reviewed">
+                                    Does not notify the applicant.
+                                </div>
                             </div>
-                        </div>
-                        <div class="govuk-radios__item" asp-show="@Model.CanShowRadioButtonInterviewing">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-interviewing" type="radio" value="@ApplicationReviewStatus.Interviewing.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Interviewing ? "checked" : null)">
-                            <label for="outcome-interviewing" class="govuk-label govuk-radios__label">Mark application for interview</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-interviewing">
-                                You will need to notify the applicant directly.
+                            <div class="govuk-radios__item" asp-show="@Model.CanShowRadioButtonInterviewing">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-interviewing" type="radio" value="@ApplicationReviewStatus.Interviewing.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Interviewing ? "checked" : null)">
+                                <label for="outcome-interviewing" class="govuk-label govuk-radios__label">Mark application for interview</label>
+                                <div class="govuk-hint govuk-radios__hint" id="radio-status-interviewing">
+                                    You will need to notify the applicant directly.
+                                </div>
                             </div>
-                        </div>
-                        <div class="govuk-radios__item" asp-hide="@Model.IsApplicationShared">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-successful" type="radio" value="@ApplicationReviewStatus.Successful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Successful ? "checked" : null)">
-                            <label for="outcome-successful" class="govuk-label govuk-radios__label">Make successful</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-successful">
-                                Sends a notification to the applicant offering them this apprenticeship.
+                            <div class="govuk-radios__item" asp-hide="@Model.IsApplicationShared">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-successful" type="radio" value="@ApplicationReviewStatus.Successful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Successful ? "checked" : null)">
+                                <label for="outcome-successful" class="govuk-label govuk-radios__label">Make successful</label>
+                                <div class="govuk-hint govuk-radios__hint" id="radio-status-successful">
+                                    Sends a notification to the applicant offering them this apprenticeship.
+                                </div>
                             </div>
-                        </div>
-                        <div class="govuk-radios__item" asp-hide="@Model.IsApplicationShared">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-unsuccessful" type="radio" value="@ApplicationReviewStatus.Unsuccessful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Unsuccessful ? "checked" : null)">
-                            <label for="outcome-unsuccessful" class="govuk-label govuk-radios__label">Make unsuccessful</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-unsuccessful">
-                                Notify the applicant with our standard message or edit with specific feedback.
+                            <div class="govuk-radios__item" asp-hide="@Model.IsApplicationShared">
+                                <input asp-for="Outcome" class="govuk-radios__input" id="outcome-unsuccessful" type="radio" value="@ApplicationReviewStatus.Unsuccessful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Unsuccessful ? "checked" : null)">
+                                <label for="outcome-unsuccessful" class="govuk-label govuk-radios__label">Make unsuccessful</label>
+                                <div class="govuk-hint govuk-radios__hint" id="radio-status-unsuccessful">
+                                    Notify the applicant with our standard message or edit with specific feedback.
+                                </div>
                             </div>
-                        </div>
-                        <div esfa-validation-marker-for="CandidateFeedback" id="unsuccessful-candidate-feedback" class="govuk-radios__conditional govuk-radios__conditional--hidden">
-                            <div class="govuk-character-count" id="conditional-contact-3" data-module="govuk-character-count" data-maxwords="200">
-                                <label asp-for="CandidateFeedback" class="govuk-label govuk-!-font-weight-bold">Feedback</label>
-                                <span esfa-validation-message-for="CandidateFeedback" class="govuk-error-message"></span>
-                                <span class="govuk-hint">@Model.FormRadioButtonNoFeedbackText</span>
-                                <textarea asp-for="CandidateFeedback" class="govuk-textarea govuk-js-character-count govuk-!-margin-top-4" id="CandidateFeedback" name="CandidateFeedback" rows="8" aria-label="Candidate Feedback"></textarea>
-                                <div id="CandidateFeedbackEmployerUnsuccessful-info" class="govuk-hint govuk-character-count__message">
-                                    You have 200 words remaining
+                            <div esfa-validation-marker-for="CandidateFeedback" id="unsuccessful-candidate-feedback" class="govuk-radios__conditional govuk-radios__conditional--hidden">
+                                <div class="govuk-character-count" id="conditional-contact-3" data-module="govuk-character-count" data-maxwords="200">
+                                    <label asp-for="CandidateFeedback" class="govuk-label govuk-!-font-weight-bold">Feedback</label>
+                                    <span esfa-validation-message-for="CandidateFeedback" class="govuk-error-message"></span>
+                                    <span class="govuk-hint">@Model.FormRadioButtonNoFeedbackText</span>
+                                    <textarea asp-for="CandidateFeedback" class="govuk-textarea govuk-js-character-count govuk-!-margin-top-4" id="CandidateFeedback" name="CandidateFeedback" rows="8" aria-label="Candidate Feedback"></textarea>
+                                    <div id="CandidateFeedbackEmployerUnsuccessful-info" class="govuk-hint govuk-character-count__message">
+                                        You have 200 words remaining
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </fieldset>
+                    </fieldset>
+                </div>
             </div>
-
             <div class="govuk-button-group hide-print">
                 <button type="submit" class="govuk-button">Continue</button>
                 <a asp-route="@RouteNames.VacancyManage_Get" asp-route-vacancyId="@Model.VacancyId" asp-route-employerAccountId="@Model.EmployerAccountId" asp-all-route-data="@Model.RouteDictionary" class="govuk-link govuk-link--no-visited-state">Cancel</a>
@@ -421,7 +422,7 @@
         </form>
     </div>
     <script nws-csp-add-nonce="true">
-        $(function () {
+        $(function() {
             var showHideContent = new GOVUK.ShowHideContent();
             showHideContent.init();
         });

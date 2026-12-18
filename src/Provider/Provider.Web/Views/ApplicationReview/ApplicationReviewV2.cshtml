@@ -3,19 +3,54 @@
 @{
     ViewBag.Vpv = "/recruitment/provider/page-application-review";
     ViewBag.Title = "Review application";
-}
 
+    var addressLines = new[]
+    {
+        Model.Name,
+        Model.AddressLine1,
+        Model.AddressLine2,
+        Model.AddressLine3,
+        Model.AddressLine4,
+        Model.Postcode
+    }.Where(s => !string.IsNullOrWhiteSpace(s)).Select(WebUtility.HtmlEncode);
+
+    const string noSupportText = "No, I don't need support or I'll discuss it if I get an interview";
+}
+@functions {
+    // Helper for the outcome radios.
+    static Microsoft.AspNetCore.Html.IHtmlContent OutcomeRadio(
+        string id,
+        ApplicationReviewStatus value,
+        ApplicationReviewStatus? current,
+        string label,
+        string hint,
+        bool show = true)
+    {
+        if (!show)
+        {
+            return Microsoft.AspNetCore.Html.HtmlString.Empty;
+        }
+
+        var checkedAttr = current == value ? " checked=\"checked\"" : string.Empty;
+        var html = $"""
+                    <div class="govuk-radios__item">
+                                            <input class="govuk-radios__input" id="outcome-{id}" name="Outcome" type="radio" value="{value}"{checkedAttr} aria-describedby="outcome-{id}-hint">
+                                            <label for="outcome-{id}" class="govuk-label govuk-radios__label">{WebUtility.HtmlEncode(label)}</label>
+                                            <div class="govuk-hint govuk-radios__hint" id="outcome-{id}-hint">{WebUtility.HtmlEncode(hint)}</div>
+                                        </div>
+                    """;
+        return new Microsoft.AspNetCore.Html.HtmlString(html);
+    }
+}
 @section BackLink {
     <a asp-route="@RouteNames.VacancyManage_Get" asp-all-route-data="@Model.RouteDictionary" esfa-automation="link-back" class="govuk-back-link">Back</a>
 }
-
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
+
         <div asp-show="@Model.ShowDisabilityStatusAlert" class="govuk-notification-banner" role="region" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
             <div class="govuk-notification-banner__header">
-                <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
-                    Important
-                </h2>
+                <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">Important</h2>
             </div>
             <div class="govuk-notification-banner__content">
                 <p class="govuk-notification-banner__heading">
@@ -27,61 +62,37 @@
         <partial name="@PartialNames.ValidationSummary" model="new ValidationSummaryViewModel { ModelState = ViewData.ModelState, OrderedFieldNames = Model.OrderedFieldNames }" />
 
         <govuk-tag-foundation asp-show="@Model.IsFoundation" class="govuk-!-margin-bottom-5"></govuk-tag-foundation>
-
         <span class="govuk-caption-l">@Model.VacancyTitle</span>
         <h1 class="govuk-heading-xl govuk-!-margin-bottom-6">@Model.Name</h1>
         <p class="govuk-body-l">Application ID: @Model.FriendlyId</p>
 
+        @* Personal details *@
         <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
         <h2 class="govuk-heading-l">Personal details</h2>
         <dl class="govuk-summary-list govuk-summary-list--no-border">
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">
-                    Address
-                </dt>
-                <dd class="govuk-summary-list__value">
-                    @Html.Raw(
-                                                        string.Join("<br>",
-                                                        new[]
-                                                        {
-                    @Model.Name,
-                    @Model.AddressLine1,
-                    @Model.AddressLine2,
-                    @Model.AddressLine3,
-                    @Model.AddressLine4,
-                    @Model.Postcode
-                    }.Where(s => !string.IsNullOrWhiteSpace(s))
-                                                        .Select(WebUtility.HtmlEncode)))
-                </dd>
+                <dt class="govuk-summary-list__key">Address</dt>
+                <dd class="govuk-summary-list__value">@Html.Raw(string.Join("<br>", addressLines))</dd>
             </div>
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">
-                    Phone number
-                </dt>
-                <dd class="govuk-summary-list__value">
-                    @Model.Phone
-                </dd>
+                <dt class="govuk-summary-list__key">Phone number</dt>
+                <dd class="govuk-summary-list__value">@Model.Phone</dd>
             </div>
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">
-                    Email address
-                </dt>
-                <dd class="govuk-summary-list__value">
-                    @Model.Email
-                </dd>
+                <dt class="govuk-summary-list__key">Email address</dt>
+                <dd class="govuk-summary-list__value">@Model.Email</dd>
             </div>
         </dl>
 
+        @* Locations *@
         <div asp-show="@Model.CanShowCandidateAppliedLocations">
-            <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l" />
+            <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
             <h2 class="govuk-heading-l">Locations</h2>
             <dl class="govuk-summary-list govuk-summary-list--no-border">
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">
-                        Where do you want to apply for?
-                    </dt>
+                    <dt class="govuk-summary-list__key">Where do you want to apply for?</dt>
                     <dd class="govuk-summary-list__value">
-                        <ul class="list list-bullet">
+                        <ul class="govuk-list govuk-list--bullet">
                             @foreach (var location in Model.AppliedLocations)
                             {
                                 <li>@location</li>
@@ -91,38 +102,39 @@
                 </div>
             </dl>
         </div>
+
+        @* Qualifications *@
         <div asp-hide="@Model.HasNoQualifications">
-            <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--l" />
+            <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
             <h2 class="govuk-heading-l">School, college and university qualifications</h2>
             @foreach (var qualificationType in Model.QualificationTypes.OrderBy(c => c.Order))
             {
-                foreach (var qualification in Model.QualificationGroups.Where(c => c.QualificationType.Equals(qualificationType.QualificationType, StringComparison.CurrentCultureIgnoreCase)))
+                var groups = Model.QualificationGroups.Where(c =>
+                    c.QualificationType.Equals(qualificationType.QualificationType, StringComparison.CurrentCultureIgnoreCase));
+
+                foreach (var group in groups)
                 {
                     <div class="govuk-summary-card faa-summary-card">
                         <div class="govuk-summary-card__title-wrapper">
-                            <h3 class="govuk-summary-card__title">
-                                @qualificationType.HeaderName
-                            </h3>
+                            <h3 class="govuk-summary-card__title">@qualificationType.HeaderName</h3>
                         </div>
                         <div class="govuk-summary-card__content">
                             <dl class="govuk-summary-list">
-                                @foreach (var qual in qualification.Qualifications)
+                                @foreach (var qual in group.Qualifications)
                                 {
                                     <div class="govuk-summary-list__row">
                                         <dt class="govuk-summary-list__key">
                                             @qual.Subject
-                                            @if (qualification.ShowAdditionalInformation)
+                                            @if (group.ShowAdditionalInformation)
                                             {
                                                 <p class="govuk-body govuk-!-margin-top-1 govuk-hint">@qual.AdditionalInformation</p>
                                             }
-                                            @if (qualification.ShowLevel is true)
+                                            @if (group.ShowLevel is true)
                                             {
                                                 <p class="govuk-body govuk-!-margin-top-1 govuk-!-font-weight-bold">(Level @qual.AdditionalInformation)</p>
                                             }
                                         </dt>
-                                        <dd class="govuk-summary-list__value">
-                                            @qual.GradeSummaryText
-                                        </dd>
+                                        <dd class="govuk-summary-list__value">@qual.GradeSummaryText</dd>
                                     </div>
                                 }
                             </dl>
@@ -132,6 +144,7 @@
             }
         </div>
 
+        @* Training courses *@
         <div asp-hide="@Model.HasNoTrainingCourses">
             <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
             <h2 class="govuk-heading-l">Training courses</h2>
@@ -139,28 +152,21 @@
             {
                 <div class="govuk-summary-card faa-summary-card">
                     <div class="govuk-summary-card__title-wrapper">
-                        <h3 class="govuk-summary-card__title">
-                            @course.Title
-                        </h3>
+                        <h3 class="govuk-summary-card__title">@course.Title</h3>
                     </div>
                     <div class="govuk-summary-card__content">
                         <dl class="govuk-summary-list">
-                            <!-- List item -->
                             <div class="govuk-summary-list__row">
-                                <dt class="govuk-summary-list__key">
-                                    Year
-                                </dt>
-                                <dd class="govuk-summary-list__value">
-                                    @course.ToDate.Year
-                                </dd>
+                                <dt class="govuk-summary-list__key">Year</dt>
+                                <dd class="govuk-summary-list__value">@course.ToDate.Year</dd>
                             </div>
-
                         </dl>
                     </div>
                 </div>
             }
         </div>
 
+        @* Jobs *@
         <div asp-hide="@Model.HasNoJobs">
             <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
             <h2 class="govuk-heading-l">Jobs</h2>
@@ -168,37 +174,25 @@
             {
                 <div class="govuk-summary-card faa-summary-card">
                     <div class="govuk-summary-card__title-wrapper">
-                        <h3 class="govuk-summary-card__title">
-                            @job.Employer, @job.JobTitle
-                        </h3>
+                        <h3 class="govuk-summary-card__title">@job.Employer, @job.JobTitle</h3>
                     </div>
                     <div class="govuk-summary-card__content">
                         <dl class="govuk-summary-list">
-                            <!-- List item -->
                             <div class="govuk-summary-list__row">
-                                <dt class="govuk-summary-list__key">
-                                    Responsibilities
-                                </dt>
-                                <dd class="govuk-summary-list__value">
-                                    <p class="faa-user-content">@job.Description</p>
-                                </dd>
+                                <dt class="govuk-summary-list__key">Responsibilities</dt>
+                                <dd class="govuk-summary-list__value"><p class="faa-user-content">@job.Description</p></dd>
                             </div>
-                            <!-- List item -->
                             <div class="govuk-summary-list__row">
-                                <dt class="govuk-summary-list__key">
-                                    Dates
-                                </dt>
-                                <dd class="govuk-summary-list__value">
-                                    @job.FromDate.ToMonthNameYearString(false) @job.ToDate.ToMonthNameYearString(true)
-                                </dd>
+                                <dt class="govuk-summary-list__key">Dates</dt>
+                                <dd class="govuk-summary-list__value">@job.FromDate.ToMonthNameYearString(false) @job.ToDate.ToMonthNameYearString(true)</dd>
                             </div>
-
                         </dl>
                     </div>
                 </div>
             }
         </div>
 
+        @* Volunteering and work experience *@
         <div asp-hide="@Model.HasNoWorkExperience">
             <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
             <h2 class="govuk-heading-l">Volunteering and work experience</h2>
@@ -206,40 +200,27 @@
             {
                 <div class="govuk-summary-card faa-summary-card">
                     <div class="govuk-summary-card__title-wrapper">
-                        <h3 class="govuk-summary-card__title">
-                            @workExperience.Employer @workExperience.JobTitle
-                        </h3>
+                        <h3 class="govuk-summary-card__title">@workExperience.Employer @workExperience.JobTitle</h3>
                     </div>
                     <div class="govuk-summary-card__content">
                         <dl class="govuk-summary-list">
-                            <!-- List item -->
                             <div class="govuk-summary-list__row">
-                                <dt class="govuk-summary-list__key">
-                                    Responsibilities
-                                </dt>
-                                <dd class="govuk-summary-list__value">
-                                    <p class="faa-user-content">@workExperience.Description</p>
-                                </dd>
+                                <dt class="govuk-summary-list__key">Responsibilities</dt>
+                                <dd class="govuk-summary-list__value"><p class="faa-user-content">@workExperience.Description</p></dd>
                             </div>
-                            <!-- List item -->
                             <div class="govuk-summary-list__row">
-                                <dt class="govuk-summary-list__key">
-                                    Dates
-                                </dt>
-                                <dd class="govuk-summary-list__value">
-                                    @workExperience.FromDate.ToMonthNameYearString(false) @workExperience.ToDate.ToMonthNameYearString(true)
-                                </dd>
+                                <dt class="govuk-summary-list__key">Dates</dt>
+                                <dd class="govuk-summary-list__value">@workExperience.FromDate.ToMonthNameYearString(false) @workExperience.ToDate.ToMonthNameYearString(true)</dd>
                             </div>
                         </dl>
                     </div>
                 </div>
             }
-
         </div>
 
+        @* Application questions *@
         <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
-
-        <h2 class="govuk-heading-m">Application questions</h2>
+        <h2 class="govuk-heading-l">Application questions</h2>
         @if (!Model.IsFoundation)
         {
             <h3 class="govuk-heading-s govuk-!-margin-bottom-2">What are your skills and strengths?</h3>
@@ -258,162 +239,107 @@
             <p class="faa-user-content">@Model.AdditionalQuestionAnswer2</p>
         }
 
+        @* Interview support *@
         <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
-
         <h2 class="govuk-heading-l">Get support at an interview</h2>
         <dl class="govuk-summary-list govuk-summary-list--no-border">
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">
-                    Do you want to request support at an
-                    interview?
-                </dt>
+                <dt class="govuk-summary-list__key">Do you want to request support at an interview?</dt>
                 <dd class="govuk-summary-list__value">
-                    <p class="faa-user-content">
-                        @if(!string.IsNullOrEmpty(Model.Support))
-                        {
-                            <span>Yes</span>
-                        }
-                        else{
-                            <span>No, I don't need support or I'll discuss it if I get an interview</span>
-                        }
-                    </p>
+                    <p class="faa-user-content">@(string.IsNullOrEmpty(Model.Support) ? noSupportText : "Yes")</p>
                 </dd>
             </div>
-            @if(!string.IsNullOrEmpty(Model.Support))
+            @if (!string.IsNullOrEmpty(Model.Support))
             {
                 <div class="govuk-summary-list__row">
-                    <dt class="govuk-summary-list__key">
-                        Interview support request
-                    </dt>
+                    <dt class="govuk-summary-list__key">Interview support request</dt>
                     <dd class="govuk-summary-list__value">
-                        <p class="faa-user-content">
-                            @(!string.IsNullOrEmpty(Model.Support) ? Model.Support : "No, I don't need support or I'll discuss it if I get an interview")
-                        </p>
+                        <p class="faa-user-content">@Model.Support</p>
                     </dd>
                 </div>
             }
         </dl>
 
+        @* Disability Confident *@
         <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
-
         <h2 class="govuk-heading-l">Disability Confident scheme</h2>
         <dl class="govuk-summary-list govuk-summary-list--no-border">
             <div class="govuk-summary-list__row">
-                <dt class="govuk-summary-list__key">
-                    Do you want to apply under the Disability Confident scheme?
-                </dt>
+                <dt class="govuk-summary-list__key">Do you want to apply under the Disability Confident scheme?</dt>
                 <dd class="govuk-summary-list__value">
-                    <p class="faa-user-content">
-                        @if (Model.DisabilityStatus == ApplicationReviewDisabilityStatus.Yes)
-                        {
-                            <span>Yes</span>
-                        }
-                        else
-                        {
-                            <span>No</span>
-                        }
-                    </p>
+                    <p class="faa-user-content">@(Model.DisabilityStatus == ApplicationReviewDisabilityStatus.Yes ? "Yes" : "No")</p>
                 </dd>
             </div>
         </dl>
 
-
+        @* Outcome form *@
         <hr class="govuk-section-break govuk-section-break--visible govuk-section-break--xl" />
-
-        <form asp-show="@Model.CanChangeOutcome" asp-route="@RouteNames.ApplicationReview_Post"
-              asp-route-applicationReviewId="@Model.ApplicationReviewId" asp-route-ukprn="@Model.Ukprn" asp-route-vacancyId="@Model.VacancyId"
+        <form asp-show="@Model.CanChangeOutcome"
+              asp-route="@RouteNames.ApplicationReview_Post"
+              asp-route-applicationReviewId="@Model.ApplicationReviewId"
+              asp-route-ukprn="@Model.Ukprn"
+              asp-route-vacancyId="@Model.VacancyId"
               class="govuk-!-margin-top-6">
 
-            <div asp-show="@Model.IsStatusEmployerUnsuccessful" esfa-validation-marker-for="Outcome" class="govuk-form-group">
-                <fieldset class="govuk-fieldset">
-                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                        <h2 class="govuk-heading-l govuk-!-margin-top-6">Make this application unsuccessful</h2>
-                        <h3 class="govuk-heading-s">Employer's response</h3>
-                        <p class="govuk-body">The employer <span class="govuk-!-font-weight-bold">does not want to interview</span> this applicant. They wrote:</p>
-                        <div class="govuk-details__text">
-                            <p class="govuk-body">@Model.EmployerFeedback</p>
-                        </div>
-                    </legend>
-                    <input asp-for="Outcome" class="govuk-radios__input" id="Employer-outcome-unsuccessful" type="hidden" value="@ApplicationReviewStatus.EmployerUnsuccessful.ToString()" data-aria-controls="unsuccessful-candidate-feedback">
-                    <span esfa-validation-message-for="Outcome" class="govuk-error-message"></span>
-                    <div esfa-validation-marker-for="CandidateFeedback" id="Employer-unsuccessful-candidate-feedback" class="govuk-form-group">
-                        <div class="govuk-character-count"
-                             id="conditional-contact-3" data-module="govuk-character-count" data-maxwords="200">
-                            <label asp-for="CandidateFeedback" class="govuk-label govuk-!-font-weight-bold govuk-!-margin-bottom-4">Respond to the applicant</label>
-                            <span esfa-validation-message-for="CandidateFeedback" class="govuk-error-message"></span>
-                            <span class="govuk-hint">Help the applicant understand why their application was unsuccessful. Your comment will be sent to the applicant.</span>
-                            <textarea asp-for="CandidateFeedback" class="govuk-textarea govuk-js-character-count govuk-!-margin-top-4" id="CandidateFeedback" name="CandidateFeedback" rows="8" aria-label="Candidate Feedback"></textarea>
-                            <div id="CandidateFeedbackProviderUnsuccessful-info" class="govuk-hint govuk-character-count__message">
-                                You have 200 words remaining
-                            </div>
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-
-            <div esfa-validation-marker-for="Outcome" class="govuk-form-group">
-                <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                    <h3 class="govuk-fieldset__heading">Progress this application</h3>
-                </legend>
+            @* Progress the application *@
+                <h2 class="govuk-heading-l">Progress this application</h2>
+                @* Employer wants to interview *@
                 <div asp-show="@Model.IsStatusEmployerInterviewing">
-                    <h3 class="govuk-heading-s">Employer's response</h3>
-                    <p class="govuk-body">The employer <span class="govuk-!-font-weight-bold">wants to interview</span> this applicant.</p>
+                    <div class="govuk-inset-text">
+                        <p class="govuk-body">The employer <span class="govuk-!-font-weight-bold">wants to interview</span> this applicant.</p>
+                    </div>
                 </div>
+                @* Employer has declined to interview *@
+                <div asp-show="@Model.IsStatusEmployerUnsuccessful" esfa-validation-marker-for="Outcome" class="govuk-form-group">
+                    <div class="govuk-inset-text">
+                        <p class="govuk-body">
+                            The employer <span class="govuk-!-font-weight-bold">does not want to interview</span> this applicant.
+                        </p>
+                        <p class="govuk-body">
+                            They wrote:
+                            <br />
+                            @Model.EmployerFeedback
+                        </p>
+                    </div>
+                </div>
+            <div esfa-validation-marker-for="Outcome" class="govuk-form-group" id="Outcome">
                 <fieldset class="govuk-fieldset">
-                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                        <h3 class="govuk-heading-m govuk-!-margin-top-6">What do you want to do with this application?</h3>
+                    <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">
+                        <h3 class="govuk-fieldset__heading govuk-!-margin-top-3 govuk-!-margin-bottom-0">What do you want to do with this application?</h3>
                     </legend>
                     <span esfa-validation-message-for="Outcome" class="govuk-error-message"></span>
                     <div class="govuk-radios govuk-radios--conditional" data-module="govuk-radios">
-                        <div asp-show="@Model.CanShowRadioButtonReview" class="govuk-radios__item">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-reviewed" type="radio" value="@ApplicationReviewStatus.InReview.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.InReview ? "checked" : null)">
-                            <label for="outcome-reviewed" class="govuk-label govuk-radios__label">Move to 'In review'</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-reviewed">
-                                Does not notify the applicant.
-                            </div>
-                        </div>
-                        <div asp-show="@Model.CanShowRadioButtonShared" class="govuk-radios__item">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-shared" type="radio" value="@ApplicationReviewStatus.Shared.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Shared ? "checked" : null)">
-                            <label for="outcome-shared" class="govuk-label govuk-radios__label">Share with the employer</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-shared">
-                                Share this application to the employer's apprenticeship service account. Does not notify the applicant.
-                            </div>
-                        </div>
-                        <div asp-show="@Model.CanShowRadioButtonInterviewing" class="govuk-radios__item">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-interviewing" type="radio" value="@ApplicationReviewStatus.Interviewing.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Interviewing ? "checked" : null)">
-                            <label for="outcome-interviewing" class="govuk-label govuk-radios__label">Mark application for interview</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-interviewing">
-                                You will need to notify the applicant directly.
-                            </div>
-                        </div>
-                        <div class="govuk-radios__item">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-successful" type="radio" value="@ApplicationReviewStatus.Successful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Successful ? "checked" : null)">
-                            <label for="outcome-successful" class="govuk-label govuk-radios__label">Make successful</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-successful">
-                                Sends a notification to the applicant offering them this apprenticeship.
-                            </div>
-                        </div>
-                        <div class="govuk-radios__item">
-                            <input asp-for="Outcome" class="govuk-radios__input" id="outcome-unsuccessful" type="radio" value="@ApplicationReviewStatus.Unsuccessful.ToString()" checked="@(Model.Outcome == ApplicationReviewStatus.Unsuccessful ? "checked" : null)">
-                            <label for="outcome-unsuccessful" class="govuk-label govuk-radios__label">Make unsuccessful</label>
-                            <div class="govuk-hint govuk-radios__hint" id="radio-status-unsuccessful">
-                                Notify the applicant with our standard message or edit with specific feedback.
-                            </div>
-                        </div>
+                        @OutcomeRadio("reviewed", ApplicationReviewStatus.InReview, Model.Outcome,
+                            "Move to 'In review'",
+                            "Does not notify the applicant.",
+                            Model.CanShowRadioButtonReview)
+                        @OutcomeRadio("shared", ApplicationReviewStatus.Shared, Model.Outcome,
+                            "Share with the employer",
+                            "Share this application to the employer's apprenticeship service account. Does not notify the applicant.",
+                            Model.CanShowRadioButtonShared)
+                        @OutcomeRadio("interviewing", ApplicationReviewStatus.Interviewing, Model.Outcome,
+                            "Mark application for interview",
+                            "You will need to notify the applicant directly.",
+                            Model.CanShowRadioButtonInterviewing)
+                        @OutcomeRadio("successful", ApplicationReviewStatus.Successful, Model.Outcome,
+                            "Make successful",
+                            "Sends a notification to the applicant offering them this apprenticeship.")
+                        @OutcomeRadio("unsuccessful", ApplicationReviewStatus.Unsuccessful, Model.Outcome,
+                            "Make unsuccessful",
+                            "Notify the applicant with our standard message or edit with specific feedback.")
                     </div>
                 </fieldset>
             </div>
-
             <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
-
             <div class="govuk-button-group hide-print">
                 <button type="submit" class="govuk-button">Continue</button>
                 <a asp-route="@RouteNames.VacancyManage_Get" asp-route-ukprn="@Model.Ukprn" asp-route-vacancyId="@Model.VacancyId" class="govuk-link">Cancel</a>
             </div>
         </form>
     </div>
+
     <script nws-csp-add-nonce="true">
-        $(function () {
+        $(function() {
             var showHideContent = new GOVUK.ShowHideContent();
             showHideContent.init();
         });

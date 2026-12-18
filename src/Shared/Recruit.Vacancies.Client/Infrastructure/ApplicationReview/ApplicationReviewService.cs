@@ -404,9 +404,9 @@ public class ApplicationReviewService(
             CandidateId = response.CandidateId,
             VacancyReference = response.VacancyReference,
             Status = Enum.Parse<ApplicationReviewStatus>(response.Status, true),
-            TemporaryReviewStatus = response.TemporaryReviewStatus is not null
-                ? Enum.Parse<ApplicationReviewStatus>(response.TemporaryReviewStatus, true)
-                : null,
+            TemporaryReviewStatus = string.IsNullOrEmpty(response.TemporaryReviewStatus)
+                ? null
+                : Enum.Parse<ApplicationReviewStatus>(response.TemporaryReviewStatus, true),
             CreatedDate = response.CreatedDate,
             DateSharedWithEmployer = response.DateSharedWithEmployer,
             ReviewedDate = response.ReviewedDate,
