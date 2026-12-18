@@ -66,7 +66,7 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
             };
 
             var statusInfo = await orchestrator.PostApplicationReviewConfirmationEditModelAsync(confirmationEditModel, User.ToVacancyUser());
-            TempData.Add(TempDataKeys.ApplicationReviewStatusChangeInfoMessage, string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, statusInfo.CandidateName, editModel.Outcome.GetDisplayName().ToLower()));
+            TempData.Add(TempDataKeys.ApplicationReviewStatusChangeInfoMessage, string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, statusInfo.CandidateName, editModel.Outcome.GetDisplayName()));
             return RedirectToRoute(RouteNames.VacancyManage_Get, new { editModel.VacancyId, editModel.EmployerAccountId });
         }
 

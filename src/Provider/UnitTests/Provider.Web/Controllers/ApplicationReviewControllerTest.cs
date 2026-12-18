@@ -80,7 +80,7 @@ public class ApplicationReviewControllerTests
         Assert.That(_vacancyId, Is.EqualTo(redirectResult.RouteValues["VacancyId"]));
         Assert.That(_ukprn, Is.EqualTo(redirectResult.RouteValues["Ukprn"]));
         Assert.That(_controller.TempData.ContainsKey(TempDataKeys.ApplicationStatusChangedHeader), Is.True);
-        Assert.That(string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, _candidateName, editModel.Outcome.GetDisplayName().ToLower()), Is.EqualTo(_controller.TempData[TempDataKeys.ApplicationStatusChangedHeader]));
+        Assert.That(string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, _candidateName, editModel.Outcome.GetDisplayName()), Is.EqualTo(_controller.TempData[TempDataKeys.ApplicationStatusChangedHeader]));
     }
 
 
@@ -109,7 +109,7 @@ public class ApplicationReviewControllerTests
         Assert.That(_vacancyId, Is.EqualTo(redirectResult.RouteValues["VacancyId"]));
         Assert.That(_ukprn, Is.EqualTo(redirectResult.RouteValues["Ukprn"]));
         Assert.That(_controller.TempData.ContainsKey(TempDataKeys.ApplicationStatusChangedHeader), Is.True);
-        Assert.That(string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, _candidateName, editModel.Outcome.GetDisplayName().ToLower()), Is.EqualTo(_controller.TempData[TempDataKeys.ApplicationStatusChangedHeader]));
+        Assert.That(string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, _candidateName, editModel.Outcome.GetDisplayName()), Is.EqualTo(_controller.TempData[TempDataKeys.ApplicationStatusChangedHeader]));
     }
 
     [Test]

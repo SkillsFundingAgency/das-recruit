@@ -59,7 +59,7 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
                         User.ToVacancyUser());
                 TempData.Add(TempDataKeys.ApplicationStatusChangedHeader,
                     string.Format(InfoMessages.ApplicationStatusChangeBannerHeader, statusChangeInfo.CandidateName,
-                        applicationReviewEditModel.Outcome.GetDisplayName().ToLower()));
+                        applicationReviewEditModel.Outcome.GetDisplayName()));
                 return RedirectToRoute(RouteNames.VacancyManage_Get,
                     new {applicationReviewEditModel.VacancyId, applicationReviewEditModel.Ukprn});
 
