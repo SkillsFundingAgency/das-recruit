@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
 	  <TargetFramework>net10.0</TargetFramework>
     <UserSecretsId>recruit-employer-web</UserSecretsId>
@@ -38,7 +38,7 @@
     <PackageReference Include="NWebsec.AspNetCore.Mvc.TagHelpers" Version="3.0.0" />
     <PackageReference Include="OpenTelemetry.Api" Version="1.20.1" />
     <PackageReference Include="SFA.DAS.Configuration.AzureTableStorage" Version="17.1.165" />
-    <PackageReference Include="SFA.DAS.Employer.Shared.UI" Version="17.1.203" />
+    <PackageReference Include="SFA.DAS.Employer.Shared.UI" Version="17.1.221" />
     <PackageReference Include="SFA.DAS.GovUK.Auth" Version="17.1.141" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
     <PackageReference Include="WebEssentials.AspNetCore.CdnTagHelpers" Version="1.0.21" />
