@@ -57,7 +57,7 @@ public class ApplicationReviewController(IApplicationReviewOrchestrator orchestr
                 TempData[TempDataKeys.ApplicationStatusChangedHeader] = string.Format(
                     InfoMessages.ApplicationStatusChangeBannerHeader,
                     statusChangeInfo.CandidateName,
-                    editModel.Outcome.GetDisplayName().ToLowerInvariant());
+                    editModel.Outcome.GetDisplayName());
 
                 return RedirectToRoute(RouteNames.VacancyManage_Get,
                     new { editModel.VacancyId, editModel.Ukprn });

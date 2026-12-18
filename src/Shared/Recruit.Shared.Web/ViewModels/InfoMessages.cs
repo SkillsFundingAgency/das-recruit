@@ -52,7 +52,7 @@ public class InfoMessages
 
     public const string SharedSingleApplicationsBannerMessage = "This application has been sent to the employer's apprenticeship service account.";
 
-    public const string ApplicationStatusChangeBannerHeader = "{0}'s application status changed to '{1}'.";
+    public const string ApplicationStatusChangeBannerHeader = "{0}'s application status updated to '{1}'.";
 
     public const string ApplicationProviderUnsuccessfulHeader = "Feedback sent to applicant.";
     public const string ApplicationsProviderUnsuccessfulHeader = "Feedback sent to applicants.";
