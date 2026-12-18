@@ -21,7 +21,7 @@ public sealed class ReviewFieldIndicatorMapper(IRuleMessageTemplateRunner ruleTe
         { FieldIdentifiers.PossibleStartDate, "Possible start date requires edit" },
         { FieldIdentifiers.TrainingLevel, "Apprenticeship level requires edit" },
         { FieldIdentifiers.NumberOfPositions, "Positions requires edit" },
-        { FieldIdentifiers.VacancyDescription, "What will the apprentice do at work requires edit" },
+        { FieldIdentifiers.VacancyDescription, "What will the apprentice do on a normal working day edit" },
         { FieldIdentifiers.TrainingDescription, "The apprentice's training plan requires edit" },
         { FieldIdentifiers.AdditionalTrainingDescription, "Additional training information requires edit" },
         { FieldIdentifiers.OutcomeDescription, "What is the expected career progression after this apprenticeship requires edit" },

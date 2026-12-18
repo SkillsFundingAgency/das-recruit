@@ -2,7 +2,6 @@
 using System.Threading.Tasks;
 using Esfa.Recruit.Provider.Web.Configuration;
 using Esfa.Recruit.Provider.Web.Configuration.Routing;
-using Esfa.Recruit.Provider.Web.Extensions;
 using Esfa.Recruit.Provider.Web.Models.AddLocation;
 using Esfa.Recruit.Provider.Web.Services;
 using Esfa.Recruit.Provider.Web.ViewModels.Part1.AddLocation;
@@ -37,7 +36,7 @@ public class SelectLocationController(IUtility utility) : Controller
         [FromServices] IGetAddressesClient getAddressesClient, 
         SelectLocationEditModel model)
     {
-        string postcode = TempData.Peek(TempDataKeys.Postcode) as string;
+        var postcode = TempData.Peek(TempDataKeys.Postcode) as string;
         if (string.IsNullOrEmpty(postcode))
         {
             return RedirectToRoute(RouteNames.AddLocation_Get, new { model.VacancyId, model.Ukprn, model.Wizard, model.Origin });

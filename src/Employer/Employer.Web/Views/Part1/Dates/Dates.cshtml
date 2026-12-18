@@ -22,26 +22,26 @@
         <form asp-route="@RouteNames.Dates_Post" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" novalidate>
             <div esfa-validation-marker-for="ClosingDate" class="govuk-form-group">
                 <fieldset class="govuk-fieldset" aria-describedby="error-message-ClosingDate">
-                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold">Application closing date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
+                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-margin-bottom-3">Application closing date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
                     <div class="govuk-hint">For example, @exampleClosingDate.AsInputHintDisplayDate()</div>
-                    <span esfa-validation-message-for="ClosingDate" class="govuk-error-message"></span>
-                    <div class="govuk-date-input">
+                    <span esfa-validation-message-for="ClosingDate" class="govuk-error-message govuk-!-margin-top-3"></span>
+                    <div class="govuk-date-input govuk-!-margin-top-3">
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="ClosingDay" class="govuk-label govuk-date-input__label">Day</label>
-                                <input asp-for="ClosingDay" class="govuk-input govuk-date-input__input govuk-input--width-2" type="number" min="1" max="31" >
+                                <input asp-for="ClosingDay" class="govuk-input govuk-date-input__input govuk-input--width-2" type="number" min="1" max="31">
                             </div>
                         </div>
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="ClosingMonth" class="govuk-label govuk-date-input__label">Month</label>
-                                <input asp-for="ClosingMonth" class="govuk-input govuk-date-input__input govuk-input--width-2" type="number" min="1" max="12" >
+                                <input asp-for="ClosingMonth" class="govuk-input govuk-date-input__input govuk-input--width-2" type="number" min="1" max="12">
                             </div>
                         </div>
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="ClosingYear" class="govuk-label govuk-date-input__label">Year</label>
-                                <input asp-for="ClosingYear" class="govuk-input govuk-date-input__input govuk-input--width-4" type="number" min="@Model.CurrentYear" >
+                                <input asp-for="ClosingYear" class="govuk-input govuk-date-input__input govuk-input--width-4" type="number" min="@Model.CurrentYear">
                             </div>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
             </div>
             <div esfa-validation-marker-for="StartDate" class="govuk-form-group">
                 <fieldset class="govuk-fieldset" aria-describedby="error-message-StartDate">
-                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold">Apprenticeship start date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
+                    <legend class="govuk-fieldset__legend govuk-!-font-weight-bold govuk-!-margin-bottom-3">Apprenticeship start date<span class="govuk-visually-hidden"> (in numeric format DD MM YYYY)</span></legend>
                     <p asp-show="@Model.CanShowTrainingHint" class="govuk-hint">
                         Start date must be on or before @Model.TrainingEffectiveToDate as this is the last day for new starters for the training course you have selected.
                     </p>
@@ -57,8 +57,8 @@
                         If you don’t want to change the start date, you can change the <a asp-route="@RouteNames.Training_Get" asp-all-route-data="@Model.RouteDictionary" asp-route-wizard="@Model.PageInfo.IsWizard" class="govuk-link">training course.</a>.
                     </p>
                     <div class="govuk-hint">For example, @exampleStartingDate.AsInputHintDisplayDate()</div>
-                    <span esfa-validation-message-for="StartDate" class="govuk-error-message"></span>
-                    <div class="govuk-date-input">
+                    <span esfa-validation-message-for="StartDate" class="govuk-error-message govuk-!-margin-top-3"></span>
+                    <div class="govuk-date-input govuk-!-margin-top-3">
                         <div class="govuk-date-input__item">
                             <div class="govuk-form-group">
                                 <label asp-for="StartDay" class="govuk-label govuk-date-input__label">Day</label>
